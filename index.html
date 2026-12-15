@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vương Quốc Toán Học – Lớp 2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%89%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --pink: #FFB8C6; --blue: #A9D8FF; --purple: #D9C8FF; --yellow: #FFE69A;
+  --mint: #B9EBCB; --cream: #FFF9F0; --ink: #34415A; --muted: #7A8599;
+  --radius: 22px; --shadow: 0 6px 18px rgba(52, 65, 90, .10);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 18px; color: var(--ink); background: var(--cream); line-height: 1.5;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+a { color: inherit; }
+.wrap { max-width: 1040px; width: 100%; margin: 0 auto; padding: 16px; flex: 1; }
+.muted { color: var(--muted); }
+.hidden { display: none !important; }
+
+/* ---------- Thanh trên ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; background: rgba(255, 249, 240, .95); backdrop-filter: blur(6px);
+  border-bottom: 2px dashed var(--purple);
+}
+.logo { text-decoration: none; font-weight: 900; font-size: 1.15rem; white-space: nowrap; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.nav a {
+  text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 700;
+  background: #fff; box-shadow: 0 2px 6px rgba(52, 65, 90, .08); font-size: .95rem;
+}
+.nav a.active { background: var(--blue); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.menu-btn { display: none; }
+.icon-btn {
+  border: none; background: #fff; border-radius: 14px; width: 46px; height: 46px;
+  font-size: 1.3rem; cursor: pointer; box-shadow: 0 2px 6px rgba(52, 65, 90, .1);
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1; padding: 0;
+}
+.footer { text-align: center; padding: 18px; color: var(--muted); }
+
+/* ---------- Nút & thẻ ---------- */
+.card {
+  background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 20px; margin: 16px 0;
+}
+.card h2 { margin: 0 0 10px; font-size: 1.3rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 10px 20px; border: none; border-radius: 16px;
+  background: var(--blue); color: var(--ink); font: inherit; font-weight: 800;
+  text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 rgba(52, 65, 90, .15);
+  transition: transform .1s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(2px); box-shadow: none; }
+.btn.ghost { background: #fff; border: 2px solid var(--blue); }
+.btn.big { min-height: 64px; font-size: 1.25rem; padding: 14px 28px; }
+.btn.pink { background: var(--pink); }
+.btn.purple { background: var(--purple); }
+.btn.yellow { background: var(--yellow); }
+.btn.mint { background: var(--mint); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.chip {
+  display: inline-block; padding: 2px 12px; border-radius: 999px;
+  background: var(--purple); font-weight: 800; font-size: .9rem;
+}
+.bar { height: 14px; border-radius: 999px; background: #eee6f5; overflow: hidden; margin: 8px 0; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--pink), var(--yellow), var(--mint)); transition: width .4s; }
+
+/* ---------- Mimo ---------- */
+.mimo { display: flex; align-items: center; gap: 12px; }
+.mimo svg { width: 110px; height: auto; flex-shrink: 0; }
+.mimo.mood-celebrate svg { animation: bounce 1s ease-in-out infinite; }
+.mimo.mood-sad svg { transform: rotate(-4deg); }
+.bubble {
+  position: relative; background: #fff; border: 2px solid var(--purple);
+  border-radius: 18px; padding: 10px 14px; font-weight: 700; max-width: 420px;
+}
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.burst { font-size: 2rem; text-align: center; animation: pop .6s ease-out; }
+@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+
+/* ---------- Trang chủ ---------- */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(135deg, #fff, #F3EEFF); }
+.hero h1 { margin: 0; font-size: 2rem; }
+.slogan { font-weight: 800; color: #B0457A; margin: 6px 0; }
+.big-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 16px 0; }
+.big-btn {
+  display: flex; align-items: center; justify-content: center; min-height: 88px;
+  border-radius: 24px; text-decoration: none; font-size: 1.3rem; font-weight: 900;
+  box-shadow: 0 6px 0 rgba(52, 65, 90, .15); transition: transform .1s;
+}
+.big-btn:hover { transform: translateY(-3px); }
+.b-pink { background: var(--pink); } .b-blue { background: var(--blue); }
+.b-purple { background: var(--purple); } .b-yellow { background: var(--yellow); }
+.kingdoms { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+.kingdom {
+  display: block; text-decoration: none; border-radius: 20px; padding: 14px; text-align: center;
+  box-shadow: 0 4px 10px rgba(52, 65, 90, .1); transition: transform .15s;
+}
+.kingdom:hover { transform: translateY(-4px) rotate(-1deg); }
+.kingdom .k-emoji { font-size: 2.2rem; }
+.kingdom .k-name { font-weight: 800; font-size: .95rem; margin: 4px 0; }
+.kingdom .k-prog { font-size: .85rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.stat-grid > div { background: var(--cream); border-radius: 16px; padding: 12px; text-align: center; }
+.stat-grid span { display: block; font-size: .85rem; color: var(--muted); }
+.stat-grid b { font-size: 1.5rem; }
+
+/* ---------- Danh sách bài ---------- */
+.chapter-head { display: flex; align-items: center; gap: 10px; margin-top: 24px; scroll-margin-top: 90px; }
+.chapter-head .ch-emoji { font-size: 1.8rem; }
+.chapter-head h2 { margin: 0; font-size: 1.2rem; }
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+.lesson-card {
+  background: #fff; border-radius: 18px; padding: 14px; border-left: 8px solid var(--accent);
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
+}
+.lesson-card h3 { margin: 0; font-size: 1rem; }
+.lesson-card .num { font-size: .85rem; color: var(--muted); font-weight: 800; }
+.status { display: inline-block; font-size: .8rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; width: fit-content; }
+.s-todo { background: #eee; }
+.s-doing { background: var(--yellow); }
+.s-done { background: var(--mint); }
+
+/* ---------- Trang bài học ---------- */
+.back { text-decoration: none; font-weight: 800; color: var(--muted); }
+.lesson-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; }
+.lesson-head h1 { margin: 0; font-size: 1.5rem; flex: 1; }
+.know { font-size: 1.15rem; font-weight: 700; background: var(--cream); padding: 12px; border-radius: 14px; border-left: 6px solid var(--accent, var(--pink)); }
+.example { background: var(--cream); border-radius: 14px; padding: 12px; margin: 10px 0; }
+.example pre, .explain, .knowbox pre { white-space: pre-line; margin: 6px 0 0; font-family: inherit; font-size: 1rem; }
+.pager { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0 30px; }
+.pager .btn { flex: 1; }
+
+/* ---------- Quiz (luyện tập, trò chơi, kiểm tra) ---------- */
+.quiz { }
+.qhead { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 800; }
+.qcount { color: var(--muted); }
+.gems { margin-left: 6px; }
+.qcard { background: #fff; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-top: 8px; }
+.prompt { font-size: 1.4rem; font-weight: 800; margin: 8px 0 14px; text-align: center; }
+.icon-btn-sm { border: none; background: var(--cream); border-radius: 12px; padding: 4px 8px; cursor: pointer; font-size: 1.1rem; }
+.options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.opt {
+  min-height: 64px; border: 3px solid var(--purple); background: #fff; border-radius: 18px;
+  font: inherit; font-size: 1.4rem; font-weight: 800; color: var(--ink); cursor: pointer;
+}
+.opt:hover { background: #F7F2FF; }
+.opt.good { background: var(--mint); border-color: #6CC58F; }
+.opt.bad { background: #FFD6DF; border-color: var(--pink); }
+.input-row { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.input-row input {
+  width: 180px; font-size: 2rem; text-align: center; padding: 8px; border-radius: 16px;
+  border: 3px solid var(--blue); font-family: inherit; font-weight: 800;
+}
+.feedback { min-height: 40px; margin-top: 12px; }
+.good-msg { font-size: 1.2rem; font-weight: 800; color: #2E8B57; text-align: center; }
+.soft-msg { font-size: 1.1rem; font-weight: 700; color: #B0457A; text-align: center; }
+.qfoot { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.clock { width: 200px; height: 200px; display: block; margin: 0 auto 10px; }
+.steps { padding-left: 22px; margin: 10px 0; }
+.steps li { margin: 6px 0; font-weight: 600; }
+.prompt-s { font-weight: 700; margin: 12px 0 8px; }
+.seq { text-align: center; font-size: 1.3rem; font-weight: 800; color: #B0457A; min-height: 34px; }
+.mini { display: flex; justify-content: center; }
+.mini svg { width: 64px; height: auto; }
+.opt:disabled { opacity: .45; cursor: default; }
+.opt.picked { background: var(--yellow); }
+.quiz .opt:disabled:not(.picked) { opacity: .45; }
+.rocket-track { position: relative; height: 46px; background: linear-gradient(#DDEEFF, #FFF9F0); border-radius: 14px; margin: 8px 0; overflow: hidden; }
+.rocket { position: absolute; bottom: 4px; font-size: 1.8rem; transform: translateX(-50%); transition: left .6s ease-out; }
+.sky { position: absolute; right: 10px; top: 4px; opacity: .6; }
+.shape-opt { padding: 8px; }
+.shape-opt svg { width: 72px; height: 72px; display: block; margin: 0 auto; }
+.options.grid12 { grid-template-columns: repeat(6, 1fr); }
+.lives { text-align: center; font-size: 1.4rem; margin: 6px 0; letter-spacing: 4px; }
+@media (max-width: 760px) { .options.grid12 { grid-template-columns: repeat(4, 1fr); } }
+.chests { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-size: 1.3rem; margin: 8px 0; }
+.quiz-shell h1 { font-size: 1.5rem; }
+.rules-box { background: var(--cream); padding: 14px; border-radius: 14px; font-weight: 700; }
+.summary { text-align: center; }
+.summary .mimo { justify-content: center; }
+.rev { text-align: left; background: var(--cream); border-radius: 14px; padding: 10px 12px; margin: 8px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.badge-new { background: var(--yellow); border-radius: 14px; padding: 10px; margin: 10px 0; font-weight: 800; }
+.knowbox { text-align: left; background: var(--cream); border-radius: 14px; padding: 12px; margin: 10px 0; }
+
+/* ---------- Trò chơi, kiểm tra, thành tích, phụ huynh ---------- */
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.game-card { display: block; text-decoration: none; border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+.game-card .g-emoji { font-size: 2.6rem; }
+.game-card h3 { margin: 6px 0; }
+.test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.test-grid a { text-align: center; text-decoration: none; background: #fff; border-radius: 14px; padding: 10px 4px; font-weight: 800; box-shadow: var(--shadow); }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.badge { border-radius: 18px; padding: 14px; text-align: center; background: #fff; box-shadow: var(--shadow); }
+.badge .b-e { font-size: 2.4rem; }
+.badge.locked { filter: grayscale(1); opacity: .45; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+.reset-zone { margin-top: 24px; text-align: center; }
+.danger { background: #FFD6DF; }
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .menu-btn { display: inline-flex; }
+  .nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+    flex-direction: column; background: var(--cream); padding: 10px; border-bottom: 2px dashed var(--purple);
+  }
+  .nav a { padding: 12px 14px; }
+  body.menu-open .nav { display: flex; }
+  .topbar { position: sticky; }
+  .logo span { display: none; }
+  .big-buttons { grid-template-columns: 1fr; }
+  .hero { flex-direction: column-reverse; text-align: center; }
+  .hero h1 { font-size: 1.5rem; }
+  .mimo svg { width: 90px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .options { grid-template-columns: 1fr; }
+  .input-row input { width: 150px; }
+  .prompt { font-size: 1.25rem; }
+}
+
+/* ===================== GIAO DIỆN MỚI: màu sắc, chữ, hiệu ứng ===================== */
+:root {
+  --grad-pink: linear-gradient(135deg, #FFB8C6, #FF8FAB);
+  --grad-blue: linear-gradient(135deg, #A9D8FF, #7BC8FF);
+  --grad-purple: linear-gradient(135deg, #D9C8FF, #B79CFF);
+  --grad-yellow: linear-gradient(135deg, #FFE69A, #FFC857);
+  --grad-mint: linear-gradient(135deg, #B9EBCB, #7FD9A6);
+  --shadow-lg: 0 12px 32px rgba(123, 92, 224, .14);
+}
+body {
+  background:
+    radial-gradient(1100px 560px at 8% -8%, #E8DAFF 0%, transparent 60%),
+    radial-gradient(900px 520px at 108% 6%, #CDEEFF 0%, transparent 60%),
+    radial-gradient(800px 500px at 50% 110%, #FFE3EC 0%, transparent 60%),
+    linear-gradient(180deg, #FFF9F0 0%, #FFF4F8 100%);
+  background-attachment: fixed;
+}
+h1 {
+  font-weight: 900; letter-spacing: .3px;
+  background: linear-gradient(90deg, #7B5CE0, #E85D75, #F2A007);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+h2 { font-weight: 800; color: var(--ink); }
+.card {
+  background: rgba(255, 255, 255, .8); backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, .95); box-shadow: var(--shadow-lg);
+}
+.nav a { transition: transform .15s, background .2s; }
+.nav a:hover { transform: translateY(-2px); }
+.nav a.active { background: var(--grad-blue); color: #fff; }
+.big-btn { transition: transform .15s, box-shadow .15s; box-shadow: 0 8px 18px rgba(52, 65, 90, .14); }
+.big-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(52, 65, 90, .18); }
+.big-btn:active { transform: scale(.98); }
+.b-pink { background: var(--grad-pink); }
+.b-blue { background: var(--grad-blue); }
+.b-purple { background: var(--grad-purple); }
+.b-yellow, .big-btn.b-yellow { background: var(--grad-yellow); }
+.btn { background: var(--grad-mint); border: none; border-radius: 16px; font-weight: 800; box-shadow: 0 6px 14px rgba(52, 65, 90, .12); transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); }
+.icon-btn { transition: transform .15s; }
+.icon-btn:hover { transform: scale(1.08); }
+.hero svg { animation: float 3.5s ease-in-out infinite; }
+.badge { border-radius: 20px; background: linear-gradient(160deg, #fff, #F6F0FF); box-shadow: 0 6px 16px rgba(123, 92, 224, .12); }
+.badge.locked { filter: grayscale(1); opacity: .5; }
+.box-card { display: block; }
+.box-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.box-emoji { font-size: 72px; line-height: 1; }
+.box-emoji.shake { animation: shake 2.4s ease-in-out infinite; }
+.gift-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.gift { background: #fff; border-radius: 18px; padding: 12px; text-align: center; box-shadow: var(--shadow); transition: transform .15s; }
+.gift:hover { transform: translateY(-3px); }
+.gift.locked { opacity: .55; }
+.g-e { font-size: 40px; line-height: 1.2; }
+.pop { animation: pop .5s ease-out; }
+.confetti {
+  position: fixed; top: -24px; width: 10px; height: 14px; border-radius: 3px;
+  z-index: 999; pointer-events: none; animation-name: fall; animation-timing-function: linear; animation-fill-mode: forwards;
+}
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes shake { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-8deg); } 20% { transform: rotate(8deg); } 30% { transform: rotate(-6deg); } 40% { transform: rotate(6deg); } 50% { transform: rotate(0); } }
+@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* Tiêu đề màu liền để emoji giữ đúng màu */
+h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #6B4FD1; }
+
+/* ---------- Bắt bóng ---------- */
+.catch-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 700; margin-bottom: 6px; }
+.catch-q { font-size: 1.4rem; text-align: center; min-height: 2.4em; padding: 8px; }
+.catch-stage {
+  position: relative; height: 340px; margin: 10px 0 16px; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(180deg, #E8F6FF 0%, #F7EEFF 60%, #FFF4E6 100%);
+  border: 2px dashed #D9C8FF;
+}
+.cball {
+  position: absolute; transform: translateX(-50%); padding: 10px 18px; border-radius: 999px;
+  border: 3px solid #fff; font: inherit; font-size: 1.3rem; font-weight: 900; color: var(--ink);
+  box-shadow: 0 8px 16px rgba(52, 65, 90, .18); cursor: pointer; white-space: nowrap; transition: transform .1s;
+}
+.cball:hover { transform: translateX(-50%) scale(1.06); }
+.cball.pop { animation: pop .3s ease-out; }
+.cball.miss { animation: shake .3s ease-in-out; opacity: .4; }
+.catch-start { text-align: center; }
+
+/* ---------- Vòng quay ---------- */
+.wheel-card { text-align: center; }
+.wheel-wrap { position: relative; width: 320px; height: 320px; margin: 14px auto 18px; max-width: 90vw; max-height: 90vw; }
+.wheel {
+  position: absolute; inset: 0; border-radius: 50%; border: 8px solid #fff;
+  box-shadow: var(--shadow-lg); transition: transform 4.2s cubic-bezier(.17, .67, .2, 1);
+}
+.wlabel {
+  position: absolute; left: 50%; top: 50%; width: 90px; margin-left: -45px; height: 0;
+  text-align: center; font-weight: 800; font-size: .95rem; white-space: nowrap; color: var(--ink);
+}
+.pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 34px; color: #E85D75; z-index: 2; }
+.wheel-card button[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Thẻ trò chơi mới ---------- */
+.game-card .g-emoji { font-size: 48px; }
+
+.credit { font-size: .9rem; margin-top: 6px; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#home">🌈 <span>Vương Quốc Toán Học</span></a>
+    <nav class="nav" id="nav">
+      <a href="#home" data-page="home">Trang chủ</a>
+      <a href="#lessons" data-page="lessons">Học Toán</a>
+      <a href="#games" data-page="games">Trò chơi</a>
+      <a href="#tests" data-page="tests">Kiểm tra</a>
+      <a href="#achievements" data-page="achievements">Thành tích</a>
+      <a href="#parent" data-page="parent">Góc phụ huynh</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn sound-btn" data-act="toggleSound" id="soundBtn" aria-label="Bật/tắt âm thanh">🔊</button>
+      <button class="icon-btn menu-btn" data-act="menu" aria-label="Mở menu">☰</button>
+    </div>
+  </header>
+
+  <main id="app" class="wrap"></main>
+
+  <footer class="footer">
+    <div>Mỗi ngày một chút – Giỏi Toán thật vui! 🦉</div>
+    <div class="credit">Sản phẩm của cô Nguyễn Thị Sương – Trường Tiểu học Dỗ Thúc Tịnh – Xã Hoà Tiến – Thành phố Đà Nẵng</div>
+  </footer>
+
+  <script>
+/* VƯƠNG QUỐC TOÁN HỌC — dữ liệu bài học và ngân hàng câu hỏi (Toán 2, học kỳ 1, KNTT)
+   Mọi đáp án được tính bằng code từ chính các số trong câu hỏi, nên không thể lệch. */
+(function (global) {
+  'use strict';
+
+  // ---------- Bộ sinh số ngẫu nhiên có hạt giống (kiểm thử lặp lại được) ----------
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const int = (r, a, b) => a + Math.floor(r() * (b - a + 1));
+  const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+  function shuffle(r, arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // ---------- Hàm dựng câu hỏi ----------
+  const numQ = (q, ans, explain, level, kind) =>
+    ({ q, answer: String(ans), type: 'input', explain, level, kind });
+
+  function mcQ(q, correct, wrongs, explain, level, kind, extra) {
+    const opts = [String(correct)];
+    wrongs.forEach((w) => {
+      const s = String(w);
+      if (!opts.includes(s) && opts.length < 4) opts.push(s);
+    });
+    return Object.assign({ q, answer: String(correct), type: 'mc', options: opts, explain, level, kind }, extra || {});
+  }
+
+  // Nhiều ô nhập: mỗi dòng một ô trống (ví dụ điền kết quả của từng sọt, sách trang 125)
+  const multiQ = (q, answers, labels, explain, level, kind) =>
+    ({ q, answer: answers.map(String).join(', '), answers: answers.map(String), labels, type: 'multi', explain, level, kind });
+
+  const timeStr = (h, m) => (m === 0 ? `${h} giờ` : `${h} giờ ${m} phút`);
+
+  // ---------- Bộ sinh câu hỏi theo dạng ----------
+  const G = {};
+
+  G.readTens = (r, L) => {
+    const n = int(r, 10, L === 1 ? 49 : 99), t = Math.floor(n / 10), u = n % 10;
+    if (r() < 0.5) return numQ(`Số ${n} có bao nhiêu chục?`, t, `${n} gồm ${t} chục và ${u} đơn vị, nên có ${t} chục.`, L, 'so');
+    return numQ(`Số ${n} có bao nhiêu đơn vị?`, u, `${n} gồm ${t} chục và ${u} đơn vị, nên có ${u} đơn vị.`, L, 'so');
+  };
+
+  G.neighbor = (r, L) => {
+    const n = int(r, L === 1 ? 1 : 10, L === 1 ? 50 : 99);
+    if (r() < 0.5) return numQ(`Số liền sau của ${n} là số nào?`, n + 1, `Số liền sau hơn ${n} một đơn vị: ${n} + 1 = ${n + 1}.`, L, 'so');
+    return numQ(`Số liền trước của ${n} là số nào?`, n - 1, `Số liền trước kém ${n} một đơn vị: ${n} − 1 = ${n - 1}.`, L, 'so');
+  };
+
+  G.jump = (r, L) => {
+    const a = int(r, 0, L === 1 ? 20 : 80), k = int(r, 1, L === 1 ? 5 : 9);
+    return numQ(`Trên tia số, bạn đứng ở số ${a}. Bạn đi sang phải ${k} vạch. Bạn đứng ở số nào?`, a + k,
+      `Đi sang phải thì số tăng lên: ${a} + ${k} = ${a + k}.`, L, 'so');
+  };
+
+  G.compare = (r, L) => {
+    const max = L === 1 ? 30 : 99;
+    const a = int(r, 10, max), b = r() < 0.15 ? a : int(r, 10, max);
+    const ans = a < b ? '<' : a > b ? '>' : '=';
+    let ex;
+    if (a === b) ex = `${a} và ${b} bằng nhau nên điền dấu =.`;
+    else if (Math.floor(a / 10) !== Math.floor(b / 10))
+      ex = `Hàng chục: ${Math.floor(a / 10)} và ${Math.floor(b / 10)}. Vậy ${a} ${ans} ${b}.`;
+    else ex = `Cùng số chục, so hàng đơn vị: ${a % 10} và ${b % 10}. Vậy ${a} ${ans} ${b}.`;
+    return mcQ(`Điền dấu thích hợp: ${a} ? ${b}`, ans, ['<', '>', '='].filter((x) => x !== ans), ex, L, 'so');
+  };
+
+  G.parts = (r, L) => {
+    const a = int(r, 2, 9), b = int(r, 1, 9);
+    if (r() < 0.5)
+      return mcQ(`Trong phép cộng ${a} + ${b} = ${a + b}, số ${a + b} được gọi là gì?`, 'tổng', ['số hạng', 'số bị trừ', 'số trừ'],
+        `${a + b} là kết quả của phép cộng nên được gọi là tổng.`, L, 'cong');
+    return mcQ(`Trong phép trừ ${a + b} − ${b} = ${a}, số ${b} được gọi là gì?`, 'số trừ', ['số bị trừ', 'hiệu', 'tổng'],
+      `Trong phép trừ, số đứng đầu là số bị trừ, số đứng sau là số trừ. Ở đây ${b} là số trừ.`, L, 'tru');
+  };
+
+  G.sumNoCarry = (r, L) => {
+    const u1 = int(r, 0, 9), u2 = int(r, 0, 9 - u1);
+    const t1 = int(r, 1, L === 1 ? 4 : 8), t2 = int(r, 0, 9 - t1);
+    const a = t1 * 10 + u1, b = t2 * 10 + u2;
+    return numQ(`${a} + ${b} = ?`, a + b,
+      `Bước 1: cộng hàng đơn vị: ${u1} + ${u2} = ${u1 + u2}.\nBước 2: cộng hàng chục: ${t1} + ${t2} = ${t1 + t2}.\nVậy ${a} + ${b} = ${a + b}.`, L, 'cong');
+  };
+
+  G.diffNoBorrow = (r, L) => {
+    const t1 = int(r, 2, 9), u1 = int(r, 0, 9);
+    const t2 = int(r, 1, t1), u2 = int(r, 0, u1);
+    const a = t1 * 10 + u1, b = t2 * 10 + u2;
+    return numQ(`${a} − ${b} = ?`, a - b,
+      `Bước 1: trừ hàng đơn vị: ${u1} − ${u2} = ${u1 - u2}.\nBước 2: trừ hàng chục: ${t1} − ${t2} = ${t1 - t2}.\nVậy ${a} − ${b} = ${a - b}.`, L, 'tru');
+  };
+
+  G.addOver10 = (r, L) => {
+    let a, b;
+    do { a = int(r, 2, 9); b = int(r, 2, 9); } while (a + b < 11);
+    const k = 10 - a, rest = b - k;
+    return numQ(`${a} + ${b} = ?`, a + b,
+      `Tách ${b} = ${k} + ${rest}.\nBước 1: ${a} + ${k} = 10.\nBước 2: 10 + ${rest} = ${a + b}.\nVậy ${a} + ${b} = ${a + b}.`, L, 'cong');
+  };
+
+  G.subOver10 = (r, L) => {
+    const u = int(r, 1, 8), b = int(r, u + 1, 9), a = 10 + u;
+    return numQ(`${a} − ${b} = ?`, a - b,
+      `Tách ${b} = ${u} + ${b - u}.\nBước 1: ${a} − ${u} = 10.\nBước 2: 10 − ${b - u} = ${a - b}.\nVậy ${a} − ${b} = ${a - b}.`, L, 'tru');
+  };
+
+  G.missing = (r, L) => {
+    const max = L === 1 ? 10 : L === 2 ? 30 : 50;
+    const a = int(r, 1, max), b = int(r, 1, max), c = a + b;
+    if (r() < 0.5) return numQ(`? + ${b} = ${c}`, a, `${a} + ${b} = ${c}, nên ? = ${a}.`, L, 'cong');
+    return numQ(`${a} + ? = ${c}`, b, `${c} − ${a} = ${b}, nên ? = ${b}.`, L, 'cong');
+  };
+
+  G.missingOver10 = (r, L) => {
+    let a, b;
+    do { a = int(r, 2, 9); b = int(r, 2, 9); } while (a + b < 11);
+    if (r() < 0.5) return numQ(`${a} + ? = ${a + b}`, b, `${a + b} − ${a} = ${b}, nên ? = ${b}.`, L, 'cong');
+    return numQ(`? + ${b} = ${a + b}`, a, `${a + b} − ${b} = ${a}, nên ? = ${a}.`, L, 'cong');
+  };
+
+  G.missingSub = (r, L) => {
+    const a = int(r, 11, 20), b = int(r, 2, 9), c = a - b;
+    return numQ(`${a} − ? = ${c}`, b, `${a} − ${b} = ${c}, nên ? = ${b}.`, L, 'tru');
+  };
+
+  const NOUNS = [['Nhà An', 'Nhà Bình', 'con gà'], ['Lan', 'Hà', 'quả cam'], ['Tổ 1', 'Tổ 2', 'bạn'], ['Bạn Nam', 'Bạn Lan', 'viên bi']];
+  G.diffWord = (r, L) => {
+    const max = L === 1 ? 20 : L === 2 ? 50 : 90;
+    const a = int(r, 2, max), b = int(r, 1, a - 1);
+    const [x, y, obj] = pick(r, NOUNS);
+    if (r() < 0.5)
+      return numQ(`${x} có ${a} ${obj}, ${y} có ${b} ${obj}. ${x} hơn ${y} bao nhiêu ${obj}?`, a - b,
+        `${a} − ${b} = ${a - b}. ${x} hơn ${y} ${a - b} ${obj}.`, L, 'word');
+    return numQ(`${x} có ${a} ${obj}, ${y} có ${b} ${obj}. ${y} ít hơn ${x} bao nhiêu ${obj}?`, a - b,
+      `${a} − ${b} = ${a - b}. ${y} ít hơn ${x} ${a - b} ${obj}.`, L, 'word');
+  };
+
+  const OBJS = ['quả táo', 'quả cam', 'con cá', 'viên bi', 'cái kẹo', 'bông hoa'];
+  G.wordAdd = (r, L) => {
+    const obj = pick(r, OBJS);
+    const max = L === 1 ? 10 : L === 2 ? 40 : 45;
+    if (L === 3 && r() < 0.5) {
+      const a = int(r, 10, 40), b = int(r, 1, a - 1), c = int(r, 1, 20);
+      return numQ(`Mimo có ${a} ${obj}. Mimo cho bạn ${b} ${obj}, rồi nhận thêm ${c} ${obj}. Mimo còn lại bao nhiêu ${obj}?`,
+        a - b + c, `Bước 1: ${a} − ${b} = ${a - b}.\nBước 2: ${a - b} + ${c} = ${a - b + c}.\nVậy Mimo còn ${a - b + c} ${obj}.`, L, 'word');
+    }
+    const a = int(r, 1, max), b = int(r, 1, max);
+    if (r() < 0.6)
+      return numQ(`Mimo có ${a} ${obj}. Bạn tặng Mimo thêm ${b} ${obj}. Mimo có tất cả bao nhiêu ${obj}?`, a + b,
+        `Thêm thì cộng: ${a} + ${b} = ${a + b}.`, L, 'word');
+    return numQ(`Mimo có ${a + b} ${obj}, cho bạn ${b} ${obj}. Mimo còn lại bao nhiêu ${obj}?`, a,
+      `Cho đi thì trừ: ${a + b} − ${b} = ${a}.`, L, 'word');
+  };
+
+  G.kg = (r, L) => {
+    const max = L === 1 ? 5 : L === 2 ? 9 : 15;
+    const a = int(r, 1, max), b = int(r, 1, max);
+    if (r() < 0.5)
+      return numQ(`Quả bí nặng ${a} kg, quả dưa nặng ${b} kg. Cả hai quả nặng bao nhiêu ki-lô-gam?`, a + b,
+        `${a} kg + ${b} kg = ${a + b} kg.`, L, 'mea');
+    return numQ(`Bao gạo nặng ${a + b} kg. Mẹ lấy ra ${b} kg. Bao gạo còn lại nặng bao nhiêu ki-lô-gam?`, a,
+      `${a + b} kg − ${b} kg = ${a} kg.`, L, 'mea');
+  };
+
+  G.liter = (r, L) => {
+    const max = L === 1 ? 5 : L === 2 ? 9 : 15;
+    const a = int(r, 1, max), b = int(r, 1, max);
+    if (r() < 0.5)
+      return numQ(`Chai to có ${a} lít nước, chai nhỏ có ${b} lít nước. Cả hai chai có bao nhiêu lít nước?`, a + b,
+        `${a} lít + ${b} lít = ${a + b} lít.`, L, 'mea');
+    return numQ(`Bình có ${a + b} lít nước. Rót ra ${b} lít. Bình còn lại bao nhiêu lít nước?`, a,
+      `${a + b} lít − ${b} lít = ${a} lít.`, L, 'mea');
+  };
+
+  const UNIT_ITEMS = [
+    ['một túi gạo', 'ki-lô-gam (kg)'], ['một ca nước', 'lít (l)'], ['một quả dưa hấu', 'ki-lô-gam (kg)'],
+    ['một chai nước ngọt', 'lít (l)'], ['một bao xi măng', 'ki-lô-gam (kg)'], ['một bình nước lọc', 'lít (l)'],
+  ];
+  G.unit = (r, L) => {
+    const [item, ans] = pick(r, UNIT_ITEMS);
+    return mcQ(`Dùng đơn vị nào để đo ${item}?`, ans, ['ki-lô-gam (kg)', 'lít (l)', 'giờ', 'mét'].filter((x) => x !== ans),
+      `${item} được đo bằng ${ans}.`, L, 'mea');
+  };
+
+  const SHAPES = [['Hình tam giác', 3], ['Hình tứ giác', 4]];
+  G.sides = (r, L) => {
+    const [name, n] = pick(r, SHAPES);
+    return mcQ(`${name} có mấy cạnh?`, n, [2, 3, 4, 5].filter((x) => x !== n), `${name} có ${n} cạnh.`, L, 'geo');
+  };
+
+  G.polyline = (r, L) => {
+    const k = int(r, 2, L === 1 ? 3 : 4), maxl = L === 1 ? 5 : 9;
+    const ls = [];
+    for (let i = 0; i < k; i++) ls.push(int(r, 1, maxl));
+    const s = ls.reduce((x, y) => x + y, 0);
+    return numQ(`Đường gấp khúc gồm ${k} đoạn thẳng dài ${ls.map((v) => v + ' cm').join(', ')}. Đường gấp khúc dài bao nhiêu xăng-ti-mét?`, s,
+      `${ls.join(' + ')} = ${s}. Đường gấp khúc dài ${s} cm.`, L, 'geo');
+  };
+
+  G.segments = (r, L) => {
+    const a = int(r, 3, L === 1 ? 4 : 5), ans = (a * (a - 1)) / 2;
+    return numQ(`Có ${a} điểm, không có ba điểm nào thẳng hàng. Cứ mỗi cặp hai điểm nối với nhau bằng một đoạn thẳng. Có tất cả bao nhiêu đoạn thẳng?`, ans,
+      `Mỗi điểm nối được với ${a - 1} điểm khác. Đếm không trùng lặp, ta được ${ans} đoạn thẳng.`, L, 'geo');
+  };
+
+  const LINE_ITEMS = [
+    { q: 'Đường nào có hai đầu mút?', a: 'đoạn thẳng', w: ['đường thẳng', 'đường cong', 'đường gấp khúc'], e: 'Đoạn thẳng có hai đầu mút là hai điểm ở hai đầu.' },
+    { q: 'Đường nào kéo dài mãi về hai phía, không có đầu mút?', a: 'đường thẳng', w: ['đoạn thẳng', 'đường cong', 'đường gấp khúc'], e: 'Đường thẳng kéo dài mãi về hai phía nên không có đầu mút.' },
+    { q: 'Đường nào không thẳng, có hình uốn lượn?', a: 'đường cong', w: ['đoạn thẳng', 'đường thẳng', 'đường gấp khúc'], e: 'Đường cong là đường uốn lượn, không thẳng.' },
+    { q: 'Ba điểm cùng nằm trên một đường thẳng được gọi là gì?', a: 'thẳng hàng', w: ['cong', 'rời nhau', 'trùng nhau'], e: 'Ba điểm nằm cùng trên một đường thẳng thì gọi là ba điểm thẳng hàng.' },
+    { q: 'Nhiều đoạn thẳng nối tiếp nhau tạo thành hình gì?', a: 'đường gấp khúc', w: ['đường thẳng', 'đường cong', 'đoạn thẳng'], e: 'Nhiều đoạn thẳng nối tiếp nhau tạo thành đường gấp khúc.' },
+  ];
+  G.segLen = (r, L) => {
+    const a = int(r, 0, L === 1 ? 10 : 30), b = a + int(r, 1, L === 1 ? 5 : 12);
+    return numQ(`Trên tia số, đoạn thẳng từ vạch số ${a} đến vạch số ${b} dài bao nhiêu vạch?`, b - a,
+      `Đếm khoảng cách: ${b} − ${a} = ${b - a}. Đoạn thẳng dài ${b - a} vạch.`, L, 'geo');
+  };
+
+  G.lineMC = (r, L) => {
+    const it = pick(r, LINE_ITEMS);
+    return mcQ(it.q, it.a, it.w, it.e, L, 'geo');
+  };
+
+  G.clock = (r, L) => {
+    const h = int(r, 1, 12);
+    const ms = L === 1 ? [0, 30] : L === 2 ? [0, 15, 30, 45] : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+    const m = pick(r, ms), t = timeStr(h, m);
+    const ex = m === 0
+      ? `Kim dài chỉ số 12 nên đồng hồ chỉ đúng ${h} giờ.`
+      : `Kim ngắn chỉ ${h}. Kim dài chỉ số ${m / 5}, tức là ${m} phút. Vậy đồng hồ chỉ ${t}.`;
+    return mcQ('Đồng hồ chỉ mấy giờ?', t, [timeStr(h % 12 + 1, m), timeStr(h, (m + 30) % 60), timeStr(h === 1 ? 12 : h - 1, m)], ex, L, 'time', { clock: { h, m } });
+  };
+
+  G.timeElapsed = (r, L) => {
+    const a = int(r, 6, 8), b = a + int(r, 1, L === 1 ? 3 : 4);
+    return numQ(`Lớp học bắt đầu lúc ${a} giờ và kết thúc lúc ${b} giờ. Lớp học kéo dài bao nhiêu giờ?`, b - a,
+      `${b} − ${a} = ${b - a}. Lớp học kéo dài ${b - a} giờ.`, L, 'time');
+  };
+
+  G.dayAfter = (r, L) => {
+    const d = int(r, 1, 27);
+    return numQ(`Hôm nay là ngày ${d}. Ngày mai là ngày nào?`, d + 1, `Ngày mai hơn hôm nay 1 ngày: ${d} + 1 = ${d + 1}.`, L, 'time');
+  };
+
+  const DAYS = { 1: 31, 3: 31, 4: 30, 5: 31, 6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31 };
+  G.daysInMonth = (r, L) => {
+    const m = +pick(r, Object.keys(DAYS)), d = DAYS[m];
+    return mcQ(`Tháng ${m} có bao nhiêu ngày?`, d, [28, 29, 30, 31].filter((x) => x !== d),
+      `Tháng ${m} có ${d} ngày. Tháng 4, 6, 9, 11 có 30 ngày; các tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày.`, L, 'time');
+  };
+
+  G.dateDiff = (r, L) => {
+    const a = int(r, 1, 15), b = a + int(r, 2, 12);
+    return numQ(`Trong cùng một tháng, từ ngày ${a} đến ngày ${b} cách nhau bao nhiêu ngày?`, b - a,
+      `${b} − ${a} = ${b - a}. Hai ngày cách nhau ${b - a} ngày.`, L, 'time');
+  };
+
+  G.carry1 = (r, L) => {
+    const t = int(r, 1, 8), u = int(r, 1, 9), b = int(r, 10 - u, 9), a = t * 10 + u;
+    return numQ(`${a} + ${b} = ?`, a + b,
+      `Bước 1: cộng hàng đơn vị: ${u} + ${b} = ${u + b} = 1 chục và ${u + b - 10} đơn vị. Viết ${u + b - 10}, nhớ 1 chục.\nBước 2: cộng hàng chục: ${t} + 1 = ${t + 1}.\nVậy ${a} + ${b} = ${a + b}.`, L, 'cong');
+  };
+
+  G.carry2 = (r, L) => {
+    let ua, ub;
+    do { ua = int(r, 1, 9); ub = int(r, 1, 9); } while (ua + ub < 10);
+    const ta = int(r, 1, L === 1 ? 2 : 4), tb = int(r, 1, 8 - ta);
+    const a = ta * 10 + ua, b = tb * 10 + ub;
+    return numQ(`${a} + ${b} = ?`, a + b,
+      `Bước 1: cộng hàng đơn vị: ${ua} + ${ub} = ${ua + ub} = 1 chục và ${ua + ub - 10} đơn vị. Viết ${ua + ub - 10}, nhớ 1 chục.\nBước 2: cộng hàng chục: ${ta} + ${tb} + 1 = ${ta + tb + 1}.\nVậy ${a} + ${b} = ${a + b}.`, L, 'cong');
+  };
+
+  G.borrow1 = (r, L) => {
+    const t = int(r, 2, 9), u = int(r, 0, 8), b = int(r, u + 1, 9), a = t * 10 + u;
+    return numQ(`${a} − ${b} = ?`, a - b,
+      `Bước 1: ${u} không trừ được ${b}, lấy 1 chục đổi thành 10 đơn vị: ${u} + 10 = ${u + 10}.\nBước 2: ${u + 10} − ${b} = ${u + 10 - b}.\nBước 3: hàng chục còn ${t - 1} chục. Vậy ${a} − ${b} = ${a - b}.`, L, 'tru');
+  };
+
+  G.borrow2 = (r, L) => {
+    const ua = int(r, 0, 8), ub = int(r, ua + 1, 9);
+    const ta = int(r, 3, 9), tb = int(r, 1, ta - 1);
+    const a = ta * 10 + ua, b = tb * 10 + ub;
+    return numQ(`${a} − ${b} = ?`, a - b,
+      `Bước 1: ${ua} không trừ được ${ub}, đổi 1 chục thành 10 đơn vị: ${ua} + 10 = ${ua + 10}.\nBước 2: ${ua + 10} − ${ub} = ${ua + 10 - ub}.\nBước 3: hàng chục: ${ta} − 1 − ${tb} = ${ta - 1 - tb}.\nVậy ${a} − ${b} = ${a - b}.`, L, 'tru');
+  };
+
+  // Sắp xếp số: học sinh chạm lần lượt các số theo thứ tự
+  G.order = (r, L) => {
+    const max = L === 1 ? 20 : L === 2 ? 50 : 99;
+    const set = new Set();
+    while (set.size < 4) set.add(int(r, 1, max));
+    const nums = [...set];
+    const asc = r() < 0.6;
+    const sorted = nums.slice().sort((x, y) => (asc ? x - y : y - x));
+    const dir = asc ? 'từ bé đến lớn' : 'từ lớn đến bé';
+    return { q: `Sắp xếp các số ${dir}. Chạm lần lượt vào các số theo đúng thứ tự.`, type: 'order',
+      options: nums.map(String), answer: sorted.join(', '),
+      explain: `Các số theo thứ tự ${dir}: ${sorted.join(', ')}.`, level: L, kind: 'so' };
+  };
+
+  // Tìm lỗi sai: đúng hay sai, và sửa lại nếu sai
+  G.findError = (r, L) => {
+    const a = int(r, 2, L === 1 ? 20 : 60), b = int(r, 2, L === 1 ? 20 : 40);
+    const c = a + b;
+    const isRight = r() < 0.5;
+    const d = pick(r, [1, 2, 10, -1, -10]);
+    const shown = isRight ? c : c + (c + d >= 0 ? d : -d);
+    const q = `Bạn Mai tính ${a} + ${b} = ${shown}. Bạn Mai tính đúng hay sai?`;
+    if (isRight)
+      return mcQ(q, 'Đúng', [`Sai, đáp án đúng là ${c + 1}`, `Sai, đáp án đúng là ${c - 1}`, `Sai, đáp án đúng là ${c + 10}`],
+        `${a} + ${b} = ${c}, nên bạn Mai tính đúng.`, L, 'cong');
+    return mcQ(q, `Sai, đáp án đúng là ${c}`, ['Đúng', `Sai, đáp án đúng là ${c + 1}`, `Sai, đáp án đúng là ${c - 1}`],
+      `${a} + ${b} = ${c}, không phải ${shown}. Bạn Mai đã tính sai.`, L, 'cong');
+  };
+
+  // Tìm quy luật: dãy số cộng thêm một bước, tìm số bị ẩn
+  G.pattern = (r, L) => {
+    const step = int(r, 1, L === 1 ? 5 : L === 2 ? 9 : 12);
+    const a = int(r, 0, L === 1 ? 10 : 40);
+    const seq = [0, 1, 2, 3, 4].map((i) => a + i * step);
+    const hide = int(r, 1, 3), ans = seq[hide];
+    const shown = seq.map((v, i) => (i === hide ? '?' : String(v))).join(', ');
+    return numQ(`Tìm số còn thiếu trong dãy: ${shown}`, ans,
+      `Mỗi số hơn số đứng trước ${step} đơn vị: ${seq.join(', ')}. Số cần tìm là ${ans}.`, L, 'so');
+  };
+
+  // Chọn đúng hai món có tổng cho trước (chỉ có một cách chọn)
+  G.pickWeight = (r, L) => {
+    const liter = r() < 0.4;
+    const unit = liter ? 'lít' : 'kg';
+    const pool = L === 1 ? [1, 2, 3, 4, 5] : [2, 3, 4, 5, 6, 7, 8, 9];
+    let items = [2, 3, 4, 5], pair = [2, 5];
+    for (let t = 0; t < 300; t++) {
+      const set = shuffle(r, pool).slice(0, 4);
+      const combos = [];
+      for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) combos.push([set[i], set[j]]);
+      const c = pick(r, combos), target = c[0] + c[1];
+      if (combos.filter((x) => x[0] + x[1] === target).length === 1) { items = set; pair = c; break; }
+    }
+    const target = pair[0] + pair[1];
+    const sorted = pair.slice().sort((x, y) => x - y);
+    return {
+      q: `Cửa hàng có các ${liter ? 'bình' : 'túi'}: ${items.map((v) => v + ' ' + unit).join(', ')}. Hãy chọn đúng 2 ${liter ? 'bình' : 'túi'} có tổng là ${target} ${unit}.`,
+      type: 'select', options: items.map(String), needed: 2, unit, answer: sorted.join(', '),
+      explain: `${sorted[0]} ${unit} + ${sorted[1]} ${unit} = ${target} ${unit}. Các món còn lại không cho tổng ${target} ${unit}.`,
+      level: L, kind: 'mea',
+    };
+  };
+
+  // Chạm vào hình đúng trong 4 hình vẽ (mỗi yêu cầu chỉ có một hình đúng)
+  const SHAPE_IDS = ['tri', 'quad', 'zig', 'circle'];
+  const SHAPE_TARGET = {
+    tri: ['Chạm vào hình tam giác.', 'Hình tam giác có 3 cạnh.'],
+    quad: ['Chạm vào hình tứ giác.', 'Hình tứ giác có 4 cạnh.'],
+    zig: ['Chạm vào đường gấp khúc.', 'Đường gấp khúc gồm nhiều đoạn thẳng nối tiếp nhau.'],
+  };
+  G.shapeTap = (r, L) => {
+    const target = pick(r, ['tri', 'quad', 'zig']);
+    const [q, e] = SHAPE_TARGET[target];
+    return { q, type: 'svgmc', options: shuffle(r, SHAPE_IDS), answer: target, explain: e, level: L, kind: 'geo' };
+  };
+
+  // Đọc giờ trên đồng hồ: chạm đúng số giờ trong 12 số
+  G.clockHour = (r, L) => {
+    const h = int(r, 1, 12);
+    return { q: 'Kim ngắn đang chỉ số nào? Hãy chạm vào số giờ đúng.', type: 'grid',
+      options: Array.from({ length: 12 }, (_, i) => String(i + 1)), answer: String(h),
+      explain: `Kim ngắn chỉ số ${h}, nên đồng hồ chỉ ${h} giờ.`, level: L, kind: 'time', clock: { h, m: 0 } };
+  };
+
+  // Bài toán có lời văn với nhiều tình huống khác nhau (trong chương trình lớp 2)
+  const STORY_NAMES = ['Lan', 'Nam', 'An', 'Hà', 'Bình', 'Mai'];
+  const STORY_T = [
+    (r, L) => {
+      const n = pick(r, STORY_NAMES), a = int(r, 2, L === 1 ? 10 : 40), b = int(r, 1, L === 1 ? 10 : 30);
+      const o = pick(r, ['quyển vở', 'cái bút', 'bông hoa']);
+      return { q: `${n} có ${a} ${o}. Mẹ mua thêm ${b} ${o}. ${n} có tất cả bao nhiêu ${o}?`, ans: a + b, ex: `${a} + ${b} = ${a + b}.` };
+    },
+    (r) => {
+      const a = int(r, 5, 30), b = int(r, 1, a - 1), c = int(r, 1, 15);
+      return { q: `Trong giỏ có ${a} quả trứng. Mẹ lấy ra ${b} quả rồi mua thêm ${c} quả. Trong giỏ có bao nhiêu quả trứng?`,
+        ans: a - b + c, ex: `Bước 1: ${a} − ${b} = ${a - b}.\nBước 2: ${a - b} + ${c} = ${a - b + c}.` };
+    },
+    (r) => {
+      const d = int(r, 1, 15), k = int(r, 2, 12);
+      return { q: `Hôm nay là ngày ${d}. Sinh nhật bạn Mai là ngày ${d + k}. Còn bao nhiêu ngày nữa thì đến sinh nhật?`,
+        ans: k, ex: `${d + k} − ${d} = ${k}. Còn ${k} ngày nữa.` };
+    },
+    (r) => {
+      const a = int(r, 5, 40), b = int(r, 1, a - 1);
+      return { q: `Cửa hàng có ${a} ki-lô-gam gạo, đã bán ${b} ki-lô-gam. Cửa hàng còn bao nhiêu ki-lô-gam gạo?`,
+        ans: a - b, ex: `${a} − ${b} = ${a - b} kg.` };
+    },
+    (r) => {
+      const a = int(r, 2, 20), b = int(r, 1, 12);
+      return { q: `Bạn An đổ ${a} lít nước vào xô, rồi đổ thêm ${b} lít nữa. Trong xô có bao nhiêu lít nước?`,
+        ans: a + b, ex: `${a} + ${b} = ${a + b} lít.` };
+    },
+    (r) => {
+      const a = int(r, 4, 30), b = int(r, 1, 12);
+      return { q: `Lớp 2A có ${a} bạn đi tham quan và ${b} bạn ở lại trường. Lớp 2A có tất cả bao nhiêu bạn?`,
+        ans: a + b, ex: `${a} + ${b} = ${a + b}.` };
+    },
+    (r) => {
+      const a = int(r, 5, 30), b = int(r, 1, a - 1);
+      return { q: `Trên xe buýt có ${a} người. Ở bến, ${b} người xuống xe. Trên xe còn bao nhiêu người?`,
+        ans: a - b, ex: `${a} − ${b} = ${a - b}.` };
+    },
+  ];
+  G.story = (r, L) => {
+    const t = pick(r, STORY_T)(r, L);
+    return numQ(t.q, t.ans, t.ex, L, 'word');
+  };
+
+  // Tính nhẩm theo chục: 60 + 40 = ?, 100 − 20 = ? (sách bài 5)
+  G.roundTens = (r, L) => {
+    if (r() < 0.5) {
+      const a = int(r, 1, 8), b = int(r, 1, 9 - a), x = a * 10, y = b * 10;
+      return numQ(`${x} + ${y} = ?`, x + y, `${a} chục + ${b} chục = ${a + b} chục, nên ${x} + ${y} = ${x + y}.`, L, 'cong');
+    }
+    const a = int(r, 2, 9), b = int(r, 1, a - 1), x = a * 10, y = b * 10;
+    return numQ(`${x} − ${y} = ?`, x - y, `${a} chục − ${b} chục = ${a - b} chục, nên ${x} − ${y} = ${x - y}.`, L, 'tru');
+  };
+
+  // Dãy phép tính nối tiếp: 50 + 30 − 40 = ? (sách bài 5)
+  G.chain = (r, L) => {
+    const s = int(r, 1, L === 1 ? 20 : 60), a = int(r, 1, 9), b = int(r, 1, s + a);
+    return numQ(`${s} + ${a} − ${b} = ?`, s + a - b, `Bước 1: ${s} + ${a} = ${s + a}.\nBước 2: ${s + a} − ${b} = ${s + a - b}.\nVậy ${s} + ${a} − ${b} = ${s + a - b}.`, L, 'cong');
+  };
+
+  // So sánh độ dài hai băng giấy bằng xăng-ti-mét (sách bài 4)
+  G.lenDiff = (r, L) => {
+    const a = int(r, 3, L === 1 ? 9 : 15), b = int(r, 1, a - 1);
+    const q = r() < 0.5
+      ? `Băng giấy đỏ dài ${a} cm, băng giấy vàng dài ${b} cm. Băng giấy đỏ dài hơn băng giấy vàng bao nhiêu xăng-ti-mét?`
+      : `Băng giấy đỏ dài ${a} cm, băng giấy vàng dài ${b} cm. Băng giấy vàng ngắn hơn băng giấy đỏ bao nhiêu xăng-ti-mét?`;
+    return numQ(q, a - b, `${a} cm − ${b} cm = ${a - b} cm.`, L, 'mea');
+  };
+
+  // Ba số hạng trong phạm vi 20: 9 + 5 + 3 = ? (sách bài 7, luyện tập)
+  G.threeAdd = (r, L) => {
+    const a = int(r, 1, 9), b = int(r, 1, 19 - a), c = int(r, 1, 20 - a - b);
+    return numQ(`${a} + ${b} + ${c} = ?`, a + b + c, `${a} + ${b} = ${a + b}; ${a + b} + ${c} = ${a + b + c}.`, L, 'cong');
+  };
+
+  // So sánh hai biểu thức: 34 + 5 ? 41 (sách bài 6, dấu >, <, =)
+  G.compareExpr = (r, L) => {
+    const expr = () => {
+      const a = int(r, 10, 60), b = int(r, 1, 40);
+      return r() < 0.5 ? [`${a} + ${b}`, a + b] : [`${a + b} − ${b}`, a];
+    };
+    const [l, lv] = expr(), [rt, rv] = expr();
+    const ans = lv < rv ? '<' : lv > rv ? '>' : '=';
+    return mcQ(`Điền dấu thích hợp: ${l} ? ${rt}`, ans, ['<', '>', '='].filter((x) => x !== ans),
+      `${l} = ${lv} và ${rt} = ${rv}. Vậy ${lv} ${ans} ${rv}.`, L, 'so');
+  };
+
+  // So sánh hai tổng trong phạm vi 20: 6 + 6 ? 11 (sách bài 8)
+  G.compareSmall = (r, L) => {
+    const a = int(r, 2, 9), b = int(r, 2, 9), c = int(r, 2, 9), d = int(r, 2, 9);
+    const lv = a + b, rv = c + d;
+    const ans = lv < rv ? '<' : lv > rv ? '>' : '=';
+    return mcQ(`Điền dấu thích hợp: ${a} + ${b} ? ${c} + ${d}`, ans, ['<', '>', '='].filter((x) => x !== ans),
+      `${a} + ${b} = ${lv} và ${c} + ${d} = ${rv}. Vậy ${lv} ${ans} ${rv}.`, L, 'so');
+  };
+
+  // Dãy phép trừ nối tiếp trong phạm vi 20: 13 − 3 − 4 = ? (sách bài 12)
+  G.chainSub = (r, L) => {
+    const s = int(r, 11, 20), a = int(r, 1, 9), b = int(r, 1, s - a);
+    return numQ(`${s} − ${a} − ${b} = ?`, s - a - b, `${s} − ${a} = ${s - a}; ${s - a} − ${b} = ${s - a - b}.`, L, 'tru');
+  };
+
+  // Tính với đơn vị kg hoặc l: 12 kg + 23 kg = ? (sách bài 15, 16)
+  G.unitCalc = (r, L) => {
+    const u = r() < 0.5 ? 'kg' : 'l';
+    const max = L === 1 ? 9 : L === 2 ? 40 : 70;
+    const a = int(r, 2, max), b = int(r, 1, max);
+    if (r() < 0.5)
+      return numQ(`${a} ${u} + ${b} ${u} = ?`, a + b, `${a} + ${b} = ${a + b}, nên ${a} ${u} + ${b} ${u} = ${a + b} ${u}.`, L, 'mea');
+    const x = a + b;
+    return numQ(`${x} ${u} − ${b} ${u} = ?`, a, `${x} − ${b} = ${a}, nên ${x} ${u} − ${b} ${u} = ${a} ${u}.`, L, 'mea');
+  };
+
+  // Ba số hạng có nhớ trong phạm vi 100: 28 + 9 + 2 = ? (sách bài 21)
+  G.threeNum = (r, L) => {
+    const a = int(r, 10, L === 1 ? 40 : 70), b = int(r, 1, 9), c = int(r, 1, 99 - a - b);
+    return numQ(`${a} + ${b} + ${c} = ?`, a + b + c, `${a} + ${b} = ${a + b}; ${a + b} + ${c} = ${a + b + c}.`, L, 'cong');
+  };
+
+  // Cộng và trừ lẫn lộn trong phạm vi 100: 40 + 20 − 6 = ?, 43 − 8 + 17 = ? (sách bài 24)
+  G.mixChain = (r, L) => {
+    if (r() < 0.5) {
+      const a = int(r, 10, L === 1 ? 40 : 70), b = int(r, 1, 99 - a), c = int(r, 1, a + b);
+      return numQ(`${a} + ${b} − ${c} = ?`, a + b - c, `${a} + ${b} = ${a + b}; ${a + b} − ${c} = ${a + b - c}.`, L, 'cong');
+    }
+    const a = int(r, 10, 70), b = int(r, 1, a), c = int(r, 1, 99 - a);
+    return numQ(`${a} − ${b} + ${c} = ?`, a - b + c, `${a} − ${b} = ${a - b}; ${a - b} + ${c} = ${a - b + c}.`, L, 'tru');
+  };
+
+  // Đ hoặc S về cân nặng: Gấu nặng 30 kg, thỏ nặng 20 kg. Gấu nặng hơn thỏ là Đ hay S? (sách bài 35)
+  G.weightTF = (r, L) => {
+    const names = ['Gấu bông', 'Thỏ bông', 'Sóc bông', 'Mèo bông'];
+    const i = int(r, 0, 2);
+    const [n1, n2] = [names[i], names[i + 1]];
+    let a = int(r, 10, 60), b = int(r, 10, 60);
+    while (a === b) b = int(r, 10, 60);
+    const claimHeavier = r() < 0.5;
+    const claim = claimHeavier ? 'nặng hơn' : 'nhẹ hơn';
+    const correct = (claimHeavier && a > b) || (!claimHeavier && a < b) ? 'Đ' : 'S';
+    return mcQ(`${n1} nặng ${a} kg, ${n2} nặng ${b} kg. "${n1} ${claim} ${n2}" là Đ hay S?`, correct,
+      [correct === 'Đ' ? 'S' : 'Đ'],
+      `${a} kg ${a > b ? 'lớn hơn' : 'bé hơn'} ${b} kg, nên ${n1} ${a > b ? 'nặng hơn' : 'nhẹ hơn'} ${n2}. Câu này là ${correct}.`, L, 'so');
+  };
+
+  G.basketSums = (r, L) => {
+    const max = L === 1 ? 10 : L === 2 ? 15 : 20;
+    const names = ['A', 'B', 'C'];
+    const pairs = [];
+    while (pairs.length < 3) {
+      const a = int(r, 1, max - 1), b = int(r, 1, max - a);
+      if (!pairs.some(([x, y]) => x === a && y === b)) pairs.push([a, b]);
+    }
+    const labels = pairs.map(([a, b], i) => `Sọt ${names[i]}: ${a} + ${b} = ?`);
+    const answers = pairs.map(([a, b]) => a + b);
+    return multiQ('Điền kết quả của từng phép tính ghi trên sọt.', answers, labels,
+      pairs.map(([a, b], i) => `Sọt ${names[i]}: ${a} + ${b} = ${a + b}.`).join(' '), L, 'cong');
+  };
+
+  // Tháp số, một ô trống: ô trên bằng tổng hai ô dưới (sách bài 33, 36 và trang 128)
+  G.pyramidMissing = (r, L) => {
+    const max = L === 1 ? 20 : L === 2 ? 50 : 99;
+    const a = int(r, 2, max - 2);
+    const b = int(r, 2, max - a);
+    const top = a + b;
+    return numQ(`Ô trên ghi ${top}, ô bên trái ghi ${a}. Ô bên phải ghi số nào?`, b,
+      `${top} − ${a} = ${b}, nên ô bên phải ghi ${b}.`, L, 'cong');
+  };
+
+  // Thứ trong tuần: biết ngày 1 là thứ mấy, hỏi ngày d là thứ mấy (sách bài 30–32)
+  const WEEKDAYS = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'];
+  G.weekdayOf = (r, L) => {
+    const m = +pick(r, Object.keys(DAYS));
+    const w = int(r, 0, 6);
+    const maxD = L === 1 ? 14 : L === 2 ? 28 : DAYS[m];
+    const d = int(r, 2, maxD);
+    const correct = WEEKDAYS[(w + d - 1) % 7];
+    const wrongs = WEEKDAYS.filter((x) => x !== correct).filter((_, i) => i % 2 === 0).slice(0, 3);
+    return mcQ(`Ngày 1 tháng ${m} là ${WEEKDAYS[w]}. Ngày ${d} tháng ${m} là thứ mấy?`, correct, wrongs,
+      `Từ ngày 1 đến ngày ${d} cách nhau ${d - 1} ngày. ${WEEKDAYS[w]} cộng thêm ${d - 1} ngày, ta được ${correct}.`, L, 'time');
+  };
+
+  // Điền ngày đầu tiên của từng thứ trong tháng (sách trang 118, 121): biết ngày 1 là thứ mấy
+  G.calendarFirst = (r, L) => {
+    const m = +pick(r, Object.keys(DAYS));
+    const w0 = int(r, 0, 6);
+    const picks = [];
+    while (picks.length < 3) { const k = int(r, 0, 6); if (!picks.includes(k)) picks.push(k); }
+    const answers = picks.map((k) => ((k - w0 + 7) % 7) + 1);
+    const labels = picks.map((k) => `${WEEKDAYS[k]} đầu tiên là ngày`);
+    return multiQ(`Ngày 1 tháng ${m} là ${WEEKDAYS[w0]}. Điền ngày đầu tiên của từng thứ sau trong tháng ${m}.`,
+      answers, labels,
+      picks.map((k, i) => `${WEEKDAYS[k]} đầu tiên là ngày ${answers[i]}.`).join(' '), L, 'time');
+  };
+
+  // Quay kim đồng hồ đến giờ: điền số giờ và số phút (sách trang 119, 132)
+  G.clockSet = (r, L) => {
+    const h = int(r, 1, 12), m = [0, 15, 30, 45][int(r, 0, 3)];
+    return Object.assign(multiQ('Đồng hồ đang chỉ mấy giờ? Điền số giờ và số phút.', [h, m], ['Số giờ', 'Số phút'],
+      `Kim ngắn chỉ ${h}, kim dài chỉ ${m} phút: ${h} giờ ${m} phút.`, L, 'time'), { clock: { h, m } });
+  };
+
+  // Đo đoạn thẳng trên thước (sách trang 108–109, 131)
+  G.rulerLen = (r, L) => {
+    const len = int(r, 2, L === 1 ? 8 : 14);
+    const x0 = 30, sc = 36;
+    let ticks = '';
+    for (let i = 0; i <= 15; i++) {
+      const x = x0 + i * sc;
+      ticks += `<line x1="${x}" y1="18" x2="${x}" y2="34" stroke="#34415A" stroke-width="2"/><text x="${x}" y="50" text-anchor="middle" font-size="13" fill="#34415A">${i}</text>`;
+    }
+    const svg = `<svg viewBox="0 0 ${x0 + 15 * sc + 30} 60" width="100%" style="max-width:620px"><rect x="${x0}" y="18" width="${15 * sc}" height="16" fill="#FFF3C4" stroke="#34415A"/>${ticks}<line x1="${x0}" y1="10" x2="${x0 + len * sc}" y2="10" stroke="#E85D75" stroke-width="5" stroke-linecap="round"/></svg>`;
+    return Object.assign(numQ('Đoạn thẳng màu đỏ dài bao nhiêu xăng-ti-mét?', len,
+      `Đoạn thẳng đi từ vạch 0 đến vạch ${len}, nên dài ${len} cm.`, L, 'mea'), { svgHtml: svg });
+  };
+
+  // Hình vẽ: đếm hình tam giác và hình vuông (sách trang 104, 111, 129, 131)
+  const shapeSvg = (kind, cx, cy, size) => {
+    if (kind === 'tri') return `<polygon points="${cx},${cy - size / 2} ${cx + size / 2},${cy + size / 2} ${cx - size / 2},${cy + size / 2}" fill="#A9D8FF" stroke="#34415A" stroke-width="2"/>`;
+    if (kind === 'square') return `<rect x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}" fill="#B9EBCB" stroke="#34415A" stroke-width="2"/>`;
+    return `<circle cx="${cx}" cy="${cy}" r="${size / 2}" fill="#FFE69A" stroke="#34415A" stroke-width="2"/>`;
+  };
+  G.countShapes = (r, L) => {
+    const nT = int(r, 1, L === 1 ? 4 : 6), nS = int(r, 0, 3);
+    const items = [];
+    for (let i = 0; i < nT; i++) items.push('tri');
+    for (let i = 0; i < nS; i++) items.push('square');
+    for (let i = items.length - 1; i > 0; i--) { const j = int(r, 0, i); [items[i], items[j]] = [items[j], items[i]]; }
+    const w = items.length * 70 + 20;
+    const body = items.map((k, i) => shapeSvg(k, 50 + i * 70, 40, 46)).join('');
+    const svg = `<svg viewBox="0 0 ${w} 80" width="100%" style="max-width:${Math.min(w, 620)}px">${body}</svg>`;
+    return Object.assign(numQ('Trong hình có bao nhiêu hình tam giác?', nT,
+      `Hình vẽ có ${nT} hình tam giác và ${nS} hình vuông.`, L, 'geo'), { svgHtml: svg });
+  };
+
+  // Dãy hình lặp lại: chọn hình tiếp theo (sách trang 131)
+  G.shapePattern = (r, L) => {
+    const seq = [['Hình tròn', 'circle'], ['Hình vuông', 'square'], ['Hình tam giác', 'tri']];
+    const start = int(r, 0, 2), len = 6;
+    let body = '';
+    for (let i = 0; i < len; i++) body += shapeSvg(seq[(start + i) % 3][1], 40 + i * 60, 40, 40);
+    body += `<rect x="${40 + len * 60 - 20}" y="20" width="40" height="40" fill="#fff" stroke="#34415A" stroke-width="2" stroke-dasharray="4 3"/><text x="${40 + len * 60}" y="50" text-anchor="middle" font-size="22" fill="#34415A">?</text>`;
+    const nextIdx = (start + len) % 3;
+    const svg = `<svg viewBox="0 0 ${40 + len * 60 + 40} 80" width="100%" style="max-width:520px">${body}</svg>`;
+    return mcQ('Chọn hình thích hợp đặt vào dấu "?".', seq[nextIdx][0], seq.filter((_, i) => i !== nextIdx).map((x) => x[0]),
+      `Các hình lặp lại theo thứ tự tròn, vuông, tam giác. Hình tiếp theo là ${seq[nextIdx][0].toLowerCase()}.`, L, 'geo', { svgHtml: svg });
+  };
+
+  // Đến lớp muộn hay không: lớp bắt đầu lúc 14:00 (sách bài 31–32)
+  G.lateness = (r, L) => {
+    const k = [-30, -15, 15, 30][int(r, 0, 3)];
+    const t = 14 * 60 + k;
+    const hh = Math.floor(t / 60), mm = t % 60;
+    const shown = `${hh}:${String(mm).padStart(2, '0')}`;
+    const late = k > 0;
+    return mcQ(`Lớp học bắt đầu lúc 14:00. Bạn đến lúc ${shown} có muộn không?`,
+      late ? 'Muộn' : 'Không muộn', [late ? 'Không muộn' : 'Muộn'],
+      late ? `${shown} sau 14:00 nên đến muộn.` : `${shown} trước hoặc đúng 14:00 nên không muộn.`, L, 'time');
+  };
+
+  // Giờ theo cách 24 giờ: 15:00 là mấy giờ chiều? (sách bài 29)
+  G.clock24 = (r, L) => {
+    const h = int(r, 1, 23);
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    const part = (x) => (x <= 11 ? 'sáng' : x === 12 ? 'trưa' : x <= 18 ? 'chiều' : x <= 21 ? 'tối' : 'đêm');
+    const p = part(h);
+    const correct = p === 'trưa' ? '12 giờ trưa' : `${h12} giờ ${p}`;
+    const other = p === 'sáng' ? 'chiều' : 'sáng';
+    return mcQ(`Đồng hồ chỉ ${String(h).padStart(2, '0')}:00 là mấy giờ?`, correct,
+      [`${h12 % 12 + 1} giờ ${p}`, `${h12} giờ ${other}`],
+      `${String(h).padStart(2, '0')}:00 là ${correct}.`, L, 'time');
+  };
+
+  // Đ hoặc S: 9 + 6 = 14 là đúng hay sai? (sách bài 14)
+  G.trueFalse = (r, L) => {
+    const a = int(r, 1, L === 1 ? 9 : 20), b = int(r, 1, 20 - a), t = a + b;
+    let shown = r() < 0.5 ? t : t + (r() < 0.5 ? 1 : -1) * int(r, 1, 3);
+    if (shown < 0) shown = t + 1;
+    const ans = shown === t ? 'Đ' : 'S';
+    return mcQ(`Đ hay S? ${a} + ${b} = ${shown}`, ans, [ans === 'Đ' ? 'S' : 'Đ'],
+      `${a} + ${b} = ${t}, nên phép tính ${shown === t ? 'đúng' : 'sai'}.`, L, 'so');
+  };
+
+  // Phép tính nào có kết quả bé nhất? (sách bài 5)
+  G.minExpr = (r, L) => {
+    const items = [];
+    while (items.length < 3) {
+      const a = int(r, 10, 60), b = int(r, 1, 40), v = a + b;
+      if (!items.some((x) => x.v === v)) items.push({ s: `${a} + ${b}`, v });
+    }
+    const min = items.reduce((p, c) => (c.v < p.v ? c : p));
+    return mcQ('Phép tính nào có kết quả bé nhất?', min.s, items.filter((x) => x !== min).map((x) => x.s),
+      `${min.s} = ${min.v}, là kết quả bé nhất.`, L, 'so');
+  };
+
+  // ---------- Ghép câu hỏi từ danh sách dạng ----------
+  const LEVEL_OF = (i, n) => {
+    const f = i / n;
+    return f < 0.2 ? 1 : f < 0.6 ? 2 : 3;
+  };
+
+  function buildQuestions(names, n, seed) {
+    const r = mulberry32(seed);
+    const order = shuffle(r, names);
+    const out = [], seen = new Set();
+    let s = 0, fails = 0;
+    while (out.length < n && fails < n * 6) {
+      const name = order[s % order.length];
+      s++;
+      const q = G[name](r, LEVEL_OF(out.length, n));
+      const key = q.q + '|' + q.answer;
+      if (seen.has(key)) { fails++; continue; }
+      seen.add(key);
+      if (q.type === 'mc' || q.type === 'order') q.options = shuffle(r, q.options);
+      q.gen = name;
+      out.push(q);
+    }
+    return out;
+  }
+
+  // ---------- Chương, bài học ----------
+  const CHAPTERS = [
+    { id: 1, title: 'Chủ đề 1: Ôn tập và bổ sung', short: 'Ôn tập và bổ sung', emoji: '🏰', color: '#FFB8C6', story: 'Mimo muốn đếm số kẹo trong vương quốc. Cùng đếm nào!' },
+    { id: 2, title: 'Chủ đề 2: Phép cộng, phép trừ trong phạm vi 20', short: 'Cộng, trừ trong phạm vi 20', emoji: '🌳', color: '#A9D8FF', story: 'Vườn cây có rất nhiều quả. Cùng tính xem có bao nhiêu quả nhé!' },
+    { id: 3, title: 'Chủ đề 3: Làm quen với khối lượng, dung tích', short: 'Ki-lô-gam, lít', emoji: '⚖️', color: '#B9EBCB', story: 'Mimo đi chợ mua rau và đong nước. Ki-lô-gam và lít đang chờ bạn!' },
+    { id: 4, title: 'Chủ đề 4: Phép cộng, phép trừ (có nhớ) trong phạm vi 100', short: 'Cộng, trừ có nhớ', emoji: '🚀', color: '#D9C8FF', story: 'Trong thành phố có rất nhiều viên bi. Cùng cộng trừ có nhớ nào!' },
+    { id: 5, title: 'Chủ đề 5: Làm quen với hình phẳng', short: 'Hình phẳng', emoji: '🧩', color: '#FFE69A', story: 'Mimo tìm thấy các hình xinh xắn trong hộp đồ chơi.' },
+    { id: 6, title: 'Chủ đề 6: Ngày – giờ, giờ – phút, ngày – tháng', short: 'Ngày, giờ, tháng', emoji: '⏰', color: '#FFD1A9', story: 'Chiếc đồng hồ kỳ diệu đang chờ. Cùng xem giờ và xem lịch nào!' },
+    { id: 7, title: 'Chủ đề 7: Ôn tập học kỳ 1', short: 'Ôn tập học kỳ 1', emoji: '👑', color: '#C7F0E6', story: 'Đã đến lúc ôn lại tất cả kiến thức học kỳ 1!' },
+  ];
+
+  // [id, tên bài, chủ đề, các dạng câu hỏi, kiến thức cần nhớ]
+  const ROWS = [
+    [1, 'Ôn tập các số đến 100', 1, ['readTens', 'compare', 'order'], 'Số có hai chữ số gồm chữ số hàng chục và chữ số hàng đơn vị.'],
+    [2, 'Tia số. Số liền trước, số liền sau', 1, ['neighbor', 'jump', 'order', 'pattern'], 'Số liền sau hơn số đó 1 đơn vị; số liền trước kém số đó 1 đơn vị.'],
+    [3, 'Các thành phần của phép cộng, phép trừ', 1, ['parts', 'missing'], 'Trong phép cộng, các số hạng cộng lại thành tổng; trong phép trừ, số bị trừ trừ đi số trừ bằng hiệu.'],
+    [4, 'Hơn, kém nhau bao nhiêu', 1, ['diffWord', 'compare', 'lenDiff'], 'Muốn biết hơn kém bao nhiêu, lấy số lớn trừ số bé.'],
+    [5, 'Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100', 1, ['sumNoCarry', 'diffNoBorrow', 'findError', 'roundTens', 'chain'], 'Cộng (hoặc trừ) hàng đơn vị trước, rồi cộng (hoặc trừ) hàng chục.'],
+    [6, 'Luyện tập chung', 1, ['readTens', 'neighbor', 'compare', 'sumNoCarry', 'diffWord', 'order', 'roundTens'], 'Ôn lại kiến thức của chủ đề 1.'],
+    [7, 'Phép cộng (qua 10) trong phạm vi 20', 2, ['addOver10', 'missingOver10', 'findError', 'compareSmall'], 'Tách số thứ hai để tạo ra số 10 rồi cộng tiếp phần còn lại.'],
+    [8, 'Bảng cộng (qua 10)', 2, ['missingOver10', 'addOver10', 'compareSmall'], 'Thuộc bảng cộng qua 10 giúp tính nhanh trong phạm vi 20.'],
+    [9, 'Bài toán về thêm, bớt một số đơn vị', 2, ['wordAdd', 'story'], 'Thêm thì cộng, bớt thì trừ.'],
+    [10, 'Luyện tập chung', 2, ['addOver10', 'subOver10', 'wordAdd', 'missingOver10', 'missingSub', 'threeAdd', 'compareExpr'], 'Ôn lại phép cộng, trừ trong phạm vi 20.'],
+    [11, 'Phép trừ (qua 10) trong phạm vi 20', 2, ['subOver10', 'chainSub', 'compareExpr'], 'Bớt phần đến số 10 trước, rồi bớt tiếp phần còn lại.'],
+    [12, 'Bảng trừ (qua 10)', 2, ['missingSub', 'subOver10'], 'Thuộc bảng trừ qua 10 giúp tính nhanh trong phạm vi 20.'],
+    [13, 'Bài toán về nhiều hơn, ít hơn một số đơn vị', 2, ['diffWord', 'story'], 'Nhiều hơn thì lấy số lớn trừ số bé; ít hơn cũng tính như vậy.'],
+    [14, 'Luyện tập chung', 2, ['subOver10', 'missingSub', 'diffWord', 'addOver10', 'story', 'minExpr', 'trueFalse'], 'Ôn lại các phép tính trong phạm vi 20.'],
+    [15, 'Ki-lô-gam', 3, ['kg', 'unit', 'pickWeight', 'unitCalc'], 'Ki-lô-gam (kg) là đơn vị đo khối lượng (đo xem vật nặng hay nhẹ).'],
+    [16, 'Lít', 3, ['liter', 'unit', 'unitCalc'], 'Lít (l) là đơn vị đo dung tích (đo xem chứa được bao nhiêu nước).'],
+    [17, 'Thực hành và trải nghiệm với ki-lô-gam, lít', 3, ['kg', 'liter', 'unit'], 'Ước lượng rồi đo bằng cân và bình đong để biết vật nặng bao nhiêu kg, chứa bao nhiêu lít.'],
+    [18, 'Luyện tập chung', 3, ['kg', 'liter', 'unit', 'wordAdd', 'story', 'unitCalc'], 'Ôn lại ki-lô-gam và lít.'],
+    [19, 'Phép cộng (có nhớ) số có hai chữ số với số có một chữ số', 4, ['carry1'], 'Cộng hàng đơn vị; nếu được 10 đơn vị thì đổi thành 1 chục, viết 0 và nhớ 1 chục sang hàng chục.'],
+    [20, 'Phép cộng (có nhớ) số có hai chữ số với số có hai chữ số', 4, ['carry2', 'carry1'], 'Cộng hàng đơn vị trước, nhớ 1 chục nếu cần, rồi cộng hàng chục.'],
+    [21, 'Luyện tập chung', 4, ['carry1', 'carry2', 'wordAdd', 'story', 'threeNum'], 'Ôn lại phép cộng có nhớ.'],
+    [22, 'Phép trừ (có nhớ) số có hai chữ số cho số có một chữ số', 4, ['borrow1'], 'Khi hàng đơn vị không đủ để trừ, đổi 1 chục thành 10 đơn vị rồi trừ.'],
+    [23, 'Phép trừ (có nhớ) số có hai chữ số cho số có hai chữ số', 4, ['borrow2', 'borrow1', 'compareExpr'], 'Đổi 1 chục thành 10 đơn vị ở hàng đơn vị, trừ hàng đơn vị, rồi trừ hàng chục.'],
+    [24, 'Luyện tập chung', 4, ['borrow1', 'borrow2', 'carry2', 'wordAdd', 'story', 'mixChain'], 'Ôn lại phép trừ có nhớ.'],
+    [25, 'Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng', 5, ['lineMC', 'segments', 'segLen'], 'Đoạn thẳng có hai đầu mút; đường thẳng kéo dài hai phía; đường cong là đường uốn lượn.'],
+    [26, 'Đường gấp khúc. Hình tứ giác', 5, ['polyline', 'sides', 'shapeTap'], 'Đường gấp khúc gồm nhiều đoạn thẳng nối tiếp; hình tứ giác có 4 cạnh.'],
+    [27, 'Thực hành gấp, cắt, ghép, xếp hình. Vẽ đoạn thẳng', 5, ['sides', 'segments', 'polyline', 'segLen', 'rulerLen'], 'Dùng thước nối hai điểm để vẽ một đoạn thẳng.'],
+    [28, 'Luyện tập chung', 5, ['polyline', 'sides', 'segments', 'lineMC', 'countShapes'], 'Ôn lại các hình phẳng đã học.'],
+    [29, 'Ngày – giờ, giờ – phút', 6, ['clock', 'clockHour', 'timeElapsed', 'clock24'], 'Một ngày có 24 giờ; một giờ có 60 phút. Kim ngắn chỉ giờ, kim dài chỉ phút.'],
+    [30, 'Ngày – tháng', 6, ['daysInMonth', 'dayAfter', 'dateDiff', 'weekdayOf', 'calendarFirst'],'Tháng 4, 6, 9, 11 có 30 ngày; tháng 2 có 28 hoặc 29 ngày; các tháng còn lại có 31 ngày.'],
+    [31, 'Thực hành và trải nghiệm xem đồng hồ, xem lịch', 6, ['clock', 'dayAfter', 'daysInMonth', 'lateness', 'clockSet'],'Xem đồng hồ để biết giờ; xem lịch để biết ngày, tháng.'],
+    [32, 'Luyện tập chung', 6, ['clock', 'timeElapsed', 'dayAfter', 'daysInMonth', 'weekdayOf', 'lateness', 'calendarFirst', 'clockSet'],'Ôn lại giờ, phút, ngày, tháng.'],
+    [33, 'Ôn tập phép cộng, phép trừ trong phạm vi 20, 100', 7, ['sumNoCarry', 'diffNoBorrow', 'addOver10', 'subOver10', 'carry1', 'borrow1', 'findError', 'chain', 'pyramidMissing', 'basketSums'], 'Ôn lại phép cộng, trừ trong phạm vi 20 và 100.'],
+    [34, 'Ôn tập hình phẳng', 7, ['sides', 'polyline', 'segments', 'lineMC', 'rulerLen', 'countShapes'], 'Ôn lại hình phẳng đã học.'],
+    [35, 'Ôn tập đo lường', 7, ['kg', 'liter', 'unit', 'pickWeight', 'weightTF'], 'Ôn lại ki-lô-gam và lít.'],
+    [36, 'Ôn tập chung', 7, ['compare', 'carry2', 'borrow2', 'wordAdd', 'story', 'kg', 'clock', 'sides', 'daysInMonth', 'order', 'findError', 'weekdayOf', 'clock24', 'pyramidMissing', 'basketSums', 'calendarFirst', 'shapePattern', 'clockSet'], 'Tổng hợp kiến thức học kỳ 1.'],
+  ];
+  // Ba bước "Kiến thức cần nhớ" cho từng bài (ngắn, dễ hiểu, có số cụ thể)
+  const STEPS = {
+    1: ['Số 47 gồm 4 chục và 7 đơn vị.', 'Số có nhiều chục hơn thì lớn hơn: 58 > 36.', 'Dùng dấu >, <, = để so sánh hai số.'],
+    2: ['Tia số là đường thẳng có các vạch đều nhau, mỗi vạch ghi một số.', 'Số liền sau hơn số đó 1: số liền sau của 9 là 10.', 'Số liền trước kém số đó 1: số liền trước của 9 là 8.'],
+    3: ['Phép cộng: số hạng + số hạng = tổng.', 'Phép trừ: số bị trừ − số trừ = hiệu.', 'Biết tổng và một số hạng, tìm số hạng kia bằng phép trừ.'],
+    4: ['Muốn biết hơn kém bao nhiêu, lấy số lớn trừ số bé.', 'Ví dụ: 15 quả và 9 quả, 15 − 9 = 6 quả.', 'Ít hơn cũng tính như vậy, chỉ đổi cách nói.'],
+    5: ['Viết các số thẳng cột: hàng đơn vị thẳng hàng đơn vị.', 'Tính hàng đơn vị trước, rồi đến hàng chục.', 'Không nhớ: tổng đơn vị không quá 9, và đơn vị bị trừ không bé hơn đơn vị trừ.'],
+    6: ['Ôn đọc số, số liền trước, số liền sau và so sánh.', 'Ôn cộng, trừ không nhớ trong phạm vi 100.', 'Sắp xếp các số theo thứ tự để kiểm tra lại.'],
+    7: ['Ví dụ 8 + 5: tách 5 = 2 + 3.', '8 + 2 = 10, rồi 10 + 3 = 13.', 'Vậy 8 + 5 = 13. Hãy đưa số hạng về 10 trước.'],
+    8: ['Thuộc các cặp cộng qua 10 để tính nhanh.', 'Ví dụ 7 + 6: 7 + 3 = 10, rồi 10 + 3 = 13.', 'Ghi nhớ các cặp có tổng bằng 10: 3 + 7, 4 + 6, 2 + 8.'],
+    9: ['Đọc kỹ đề để biết đề cho gì và hỏi gì.', 'Thêm vào thì dùng phép cộng.', 'Bớt đi thì dùng phép trừ.'],
+    10: ['Ôn cộng trong phạm vi 20 qua 10.', 'Ôn trừ trong phạm vi 20 qua 10.', 'Tìm số còn thiếu bằng phép tính ngược.'],
+    11: ['Ví dụ 13 − 5: bớt 3 để đến 10, vì 13 − 3 = 10.', 'Còn bớt 2 nữa: 10 − 2 = 8.', 'Vậy 13 − 5 = 8.'],
+    12: ['Thuộc bảng trừ qua 10 để tính nhanh.', 'Ví dụ 14 − 6: 14 − 4 = 10, rồi 10 − 2 = 8.', 'Vậy 14 − 6 = 8.'],
+    13: ['Nhiều hơn bao nhiêu = số lớn − số bé.', 'Ví dụ: Lan 12 quả, Hà 7 quả. Lan nhiều hơn 12 − 7 = 5 quả.', 'Ít hơn: đọc ngược lại, Hà ít hơn Lan 5 quả.'],
+    14: ['Ôn phép tính trong phạm vi 20.', 'Chọn phép tính đúng với đề bài.', 'Kiểm tra đáp án bằng phép tính ngược.'],
+    15: ['Ki-lô-gam (kg) là đơn vị đo khối lượng: đo xem vật nặng hay nhẹ.', 'Quả dưa hấu hay bao gạo được đo bằng kg.', 'Cân giúp biết vật nặng bao nhiêu kg.'],
+    16: ['Lít (l) là đơn vị đo dung tích: đo xem chứa được bao nhiêu nước.', 'Ca nước, bình nước được đo bằng lít.', 'Bình đong giúp biết chứa bao nhiêu lít.'],
+    17: ['Ước lượng trước: vật nào nặng hơn, chứa nhiều hơn.', 'Dùng cân và bình đong để kiểm tra.', 'Ghi kết quả kèm đơn vị kg hoặc l.'],
+    18: ['Ôn ki-lô-gam và lít.', 'Dùng cộng để tính tổng, trừ để tính phần còn lại.', 'Luôn ghi rõ đơn vị kg hoặc l.'],
+    19: ['Ví dụ 26 + 7: đơn vị 6 + 7 = 13, viết 3 và nhớ 1 chục.', 'Hàng chục: 2 + 1 = 3.', 'Vậy 26 + 7 = 33.'],
+    20: ['Ví dụ 25 + 38: đơn vị 5 + 8 = 13, viết 3 và nhớ 1 chục.', 'Hàng chục: 2 + 3 + 1 = 6.', 'Vậy 25 + 38 = 63.'],
+    21: ['Đặt tính, các số thẳng cột.', 'Cộng hàng đơn vị trước, nhớ 1 chục nếu có.', 'Cộng hàng chục rồi kiểm tra lại.'],
+    22: ['Ví dụ 42 − 5: 2 không trừ được 5, lấy 1 chục đổi thành 10 đơn vị: 12 − 5 = 7.', 'Hàng chục còn 4 − 1 = 3.', 'Vậy 42 − 5 = 37.'],
+    23: ['Ví dụ 52 − 27: 2 không trừ được 7, đổi 1 chục: 12 − 7 = 5.', 'Hàng chục: 5 − 1 − 2 = 2.', 'Vậy 52 − 27 = 25.'],
+    24: ['Ôn cộng và trừ có nhớ.', 'Đặt tính đúng cột rồi tính từng hàng.', 'Kiểm tra bằng phép tính ngược.'],
+    25: ['Đoạn thẳng có hai đầu mút.', 'Đường thẳng kéo dài mãi về hai phía.', 'Đường cong là đường uốn lượn. Ba điểm thẳng hàng nằm trên một đường thẳng.'],
+    26: ['Đường gấp khúc gồm nhiều đoạn thẳng nối tiếp nhau.', 'Hình tứ giác có 4 cạnh.', 'Độ dài đường gấp khúc là tổng độ dài các đoạn.'],
+    27: ['Dùng thước thẳng nối hai điểm để vẽ đoạn thẳng.', 'Gấp, cắt, ghép hình để tạo hình mới.', 'Đếm cạnh để nhận biết hình.'],
+    28: ['Ôn đoạn thẳng, đường thẳng, đường cong.', 'Ôn hình tam giác và hình tứ giác.', 'Ôn đường gấp khúc và cách đếm đoạn thẳng.'],
+    29: ['Một ngày có 24 giờ, một giờ có 60 phút.', 'Kim ngắn chỉ giờ, kim dài chỉ phút.', 'Kim dài chỉ số 6 là 30 phút, ví dụ 7 giờ 30 phút.'],
+    30: ['Một tuần có 7 ngày, một năm có 12 tháng.', 'Tháng 4, 6, 9, 11 có 30 ngày.', 'Các tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày.'],
+    31: ['Xem đồng hồ để biết giờ.', 'Xem lịch để biết ngày và tháng.', 'Ngày mai = hôm nay + 1.'],
+    32: ['Ôn đồng hồ, giờ và phút.', 'Ôn lịch, ngày và tháng.', 'Giải bài toán thời gian đơn giản.'],
+    33: ['Ôn cộng, trừ trong phạm vi 20.', 'Ôn cộng, trừ trong phạm vi 100, có nhớ và không nhớ.', 'Kiểm tra bằng cách làm ngược lại.'],
+    34: ['Ôn hình tam giác và hình tứ giác.', 'Ôn đường thẳng, đoạn thẳng, đường cong, đường gấp khúc.', 'Ôn cách đếm cạnh và đoạn thẳng.'],
+    35: ['Ki-lô-gam đo khối lượng.', 'Lít đo dung tích.', 'Chọn đúng đơn vị trước khi tính.'],
+    36: ['Ôn các phép tính đã học trong học kỳ 1.', 'Ôn đo lường, hình học và thời gian.', 'Làm bài kiểm tra cuối kỳ để kiểm tra lại.'],
+  };
+  // Số trang trong sách Toán 2 tập 1 (KNTT, theo mục lục trang 4–5 của sách in)
+  const PAGES = { 1: 6, 2: 10, 3: 13, 4: 16, 5: 19, 6: 23, 7: 26, 8: 33, 9: 36, 10: 38, 11: 41, 12: 47,
+    13: 50, 14: 53, 15: 57, 16: 62, 17: 66, 18: 70, 19: 72, 20: 76, 21: 80, 22: 83, 23: 89, 24: 95,
+    25: 98, 26: 102, 27: 106, 28: 110, 29: 112, 30: 116, 31: 119, 32: 122, 33: 124, 34: 129, 35: 132, 36: 135 };
+  const LESSONS = ROWS.map(([id, title, ch, gens, know]) => ({ id, title, ch, gens, know, page: PAGES[id], steps: STEPS[id] || [] }));
+
+  // Câu hỏi khởi động cho từng chủ đề
+  const STARTERS = {
+    1: { q: 'Hôm nay Mimo có 8 quả táo. Bạn tặng Mimo thêm 5 quả. Mimo có tất cả bao nhiêu quả nhỉ?', opts: ['11', '12', '13', '14'], ans: '13' },
+    2: { q: 'Trên cây có 14 quả cam. Mimo hái đi 4 quả. Trên cây còn lại bao nhiêu quả?', opts: ['8', '9', '10', '11'], ans: '10' },
+    3: { q: 'Chai thứ nhất có 2 lít nước. Mimo đổ thêm 3 lít nữa. Có tất cả bao nhiêu lít nước?', opts: ['4', '5', '6', '7'], ans: '5' },
+    4: { q: 'Lan có 36 viên bi, Hà có 25 viên bi. Lan nhiều hơn Hà bao nhiêu viên bi?', opts: ['9', '10', '11', '12'], ans: '11' },
+    5: { q: 'Hình tam giác có mấy cạnh?', opts: ['2', '3', '4', '5'], ans: '3' },
+    6: { q: 'Đồng hồ chỉ 7 giờ. Một giờ sau đồng hồ chỉ mấy giờ?', opts: ['6', '7', '8', '9'], ans: '8' },
+    7: { q: 'Hôm nay là ngày 15. Ngày mai là ngày nào?', opts: ['14', '15', '16', '17'], ans: '16' },
+  };
+  CHAPTERS.forEach((c) => { c.starter = STARTERS[c.id]; });
+  const lessonById = (id) => LESSONS.find((l) => l.id === id);
+
+  // Tên dạng câu hỏi dùng cho phụ huynh
+  const KIND_NAME = {
+    so: 'Số học', cong: 'Phép cộng', tru: 'Phép trừ', word: 'Bài toán có lời văn',
+    mea: 'Đo lường (kg, lít)', geo: 'Hình học', time: 'Thời gian (giờ, ngày, tháng)',
+  };
+
+  // ---------- Trò chơi ----------
+  const GAMES = [
+    { id: 1, name: 'Săn kho báu', emoji: '💎', rules: 'Trả lời đúng để mở rương kho báu. Mỗi câu đúng nhận một viên ngọc.', names: ['missing', 'sumNoCarry', 'readTens', 'addOver10', 'subOver10'], n: 8 },
+    { id: 2, name: 'Tên lửa tính toán', emoji: '🚀', rules: 'Tính đúng để tên lửa bay lên. Câu hỏi càng về sau càng khó.', names: ['addOver10', 'missing', 'sumNoCarry', 'borrow1', 'carry1'], n: 10 },
+    { id: 3, name: 'Siêu thị tí hon', emoji: '🛒', rules: 'Tính số ki-lô-gam, số lít khi mua bán đồ trong siêu thị.', names: ['pickWeight', 'pickWeight', 'kg', 'liter', 'unit'], n: 8 },
+    { id: 4, name: 'Robot thông minh', emoji: '🤖', rules: 'Giúp robot tìm quy luật của dãy số và số còn thiếu trong phép tính.', names: ['pattern', 'pattern', 'missing', 'missingSub', 'jump'], n: 8 },
+    { id: 5, name: 'Xưởng ghép hình', emoji: '🧩', rules: 'Nhận biết hình phẳng, đếm cạnh và tính độ dài đường gấp khúc.', names: ['shapeTap', 'shapeTap', 'sides', 'polyline', 'segments'], n: 8 },
+    { id: 6, name: 'Đồng hồ kỳ diệu', emoji: '⏰', rules: 'Đọc giờ trên đồng hồ và trả lời câu hỏi về ngày, tháng.', names: ['clockHour', 'clockHour', 'clock', 'timeElapsed', 'dayAfter', 'daysInMonth'], n: 8 },
+    { id: 7, name: 'Đấu trường Toán học', emoji: '🏟️', rules: 'Trả lời liên tiếp nhiều câu. Trả lời đúng 5 câu liên tiếp để nhận huy hiệu.', names: ['compare', 'carry2', 'borrow2', 'wordAdd', 'kg', 'clock', 'sides', 'daysInMonth'], n: 12 },
+    { id: 8, name: 'Đưa ong về tổ', emoji: '🐝', rules: 'Tính đúng để đưa ong bay về tổ. Mỗi ong về tổ là một viên ngọc.', names: ['sumNoCarry', 'addOver10', 'missing', 'chain'], n: 10, color: '#FFE69A' },
+    { id: 9, name: 'Bắt vịt', emoji: '🦆', rules: 'Tìm kết quả đúng để bắt được những chú vịt trong hồ.', names: ['addOver10', 'subOver10', 'missing', 'findError'], n: 10, color: '#A9D8FF' },
+    { id: 10, name: 'Cầu thang – Cầu trượt', emoji: '🪜', rules: 'So sánh các phép tính để chọn cầu thang đi lên hoặc cầu trượt đi xuống.', names: ['compare', 'compareSmall', 'compareExpr', 'minExpr'], n: 8, color: '#B9EBCB' },
+    { id: 11, name: 'Hái lá', emoji: '🍃', rules: 'Tính đúng phép cộng, trừ có nhớ để hái những chiếc lá xanh.', names: ['carry1', 'borrow1', 'carry2', 'borrow2'], n: 8, color: '#D9C8FF' },
+    { id: 12, name: 'Hái hoa', emoji: '🌸', rules: 'Cộng, trừ lẫn lộn trong phạm vi 100 để hái hoa trong vườn.', names: ['roundTens', 'mixChain', 'threeNum', 'pyramidMissing'], n: 8, color: '#FFB8C6' },
+    { id: 13, name: 'Câu cá', emoji: '🎣', rules: 'Trả lời Đ hoặc S và so sánh đúng để câu được cá.', names: ['trueFalse', 'compareExpr', 'compareSmall', 'weightTF'], n: 8, color: '#A9D8FF' },
+    { id: 14, name: 'Cặp tấm thẻ anh em', emoji: '🃏', rules: 'Chọn đáp án đúng cho các câu đố về đề bài và phép tính.', names: ['wordAdd', 'story', 'diffWord', 'lineMC'], n: 8, color: '#FFE69A' },
+    { id: 15, name: 'Nhặt hạt dẻ', emoji: '🌰', rules: 'Tìm số còn thiếu trong dãy số để nhặt đủ hạt dẻ.', names: ['order', 'pattern', 'neighbor', 'missingSub'], n: 8, color: '#B9EBCB' },
+  ];
+
+  // ---------- Ngân hàng theo bài, bài kiểm tra ----------
+  const lessonBank = (id, seed) => buildQuestions(lessonById(id).gens, 25, seed);
+  const lessonTest = (id, seed) => buildQuestions(lessonById(id).gens, 10, seed);
+  const chapterTest = (ch, seed) =>
+    buildQuestions([...new Set(LESSONS.filter((l) => l.ch === ch).flatMap((l) => l.gens))], 15, seed);
+  const finalTest = (seed) =>
+    buildQuestions([...new Set(LESSONS.flatMap((l) => l.gens))], 30, seed);
+
+  global.VQ = {
+    CHAPTERS, LESSONS, GAMES, KIND_NAME, G, LEVEL_OF,
+    mulberry32, buildQuestions, lessonById, lessonBank, lessonTest, chapterTest, finalTest, timeStr,
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+/* VƯƠNG QUỐC TOÁN HỌC — giao diện, luyện tập, trò chơi, kiểm tra, tiến độ */
+(function () {
+  'use strict';
+
+  const VQ = window.VQ;
+  const KEY = 'vuongquoc_toan_hoc_v1';
+  const STATUS_TXT = { todo: 'Chưa học', doing: 'Đang học', done: 'Đã hoàn thành' };
+  const HELLO = [
+    'Xin chào nhà toán học nhí! Hôm nay chúng mình cùng khám phá Toán học nhé!',
+    'Mimo chờ em từ nãy giờ đấy! Bắt đầu thôi nào!',
+    'Mỗi ngày một chút, em sẽ giỏi Toán thật nhanh!',
+  ];
+  const MOOD_LINE = {
+    guide: 'Hãy xem cách làm từng bước nhé!',
+    explore: 'Mình cùng khám phá nào!',
+    think: 'Em suy nghĩ một chút nhé...',
+    cheer: 'Tuyệt vời! Em làm đúng rồi!',
+    encourage: 'Không sao nhé! Mình thử lại nào!',
+    celebrate: 'Chúc mừng em!',
+  };
+
+  const blank = () => ({ lessons: {}, games: {}, tests: [], kinds: {}, badges: {}, sound: true, history: [], rewards: [], boxDay: '', gems: 0, bonusStars: 0, wheelDay: '' });
+  let state = load();
+  let Q = null; // phiên làm bài hiện tại
+
+  function load() {
+    try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); }
+    catch (e) { return blank(); }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* bộ nhớ đầy hoặc bị chặn */ }
+  }
+
+  const $ = (s, el = document) => el.querySelector(s);
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  const lessonStatus = (id) => (state.lessons[id] && state.lessons[id].status) || 'todo';
+  const doneCount = () => VQ.LESSONS.filter((l) => lessonStatus(l.id) === 'done').length;
+  const chapterLessons = (ch) => VQ.LESSONS.filter((l) => l.ch === ch);
+  const chapterDone = (ch) => chapterLessons(ch).every((l) => lessonStatus(l.id) === 'done');
+  const chapterCount = (ch) => chapterLessons(ch).filter((l) => lessonStatus(l.id) === 'done').length;
+  const totalStars = () => Object.values(state.lessons).reduce((s, x) => s + (x.stars || 0), 0) + (state.bonusStars || 0);
+  const starsOf = (acc) => 1 + (acc >= 80 ? 1 : 0) + (acc >= 95 ? 1 : 0);
+  const bar = (p) => `<div class="bar"><div class="bar-fill" style="width:${Math.round(p * 100)}%"></div></div>`;
+  const seedNow = () => Math.floor(Math.random() * 1e9);
+
+  function logEvent(text) {
+    state.history.unshift({ t: new Date().toLocaleString('vi-VN'), text });
+    state.history = state.history.slice(0, 30);
+  }
+
+  // ---------- Huy hiệu ----------
+  const BADGES = [
+    { id: 'cham', name: 'Ngôi sao chăm chỉ', emoji: '🌟', desc: 'Hoàn thành 1 bài học', test: () => doneCount() >= 1 },
+    { id: 'nhatoan', name: 'Nhà toán học nhí', emoji: '🏆', desc: 'Hoàn thành 5 bài học', test: () => doneCount() >= 5 },
+    { id: 'kho', name: 'Thợ săn kho báu', emoji: '💎', desc: 'Chơi Săn kho báu', test: () => (state.games[1] || 0) >= 1 },
+    { id: 'phi', name: 'Phi công tính toán', emoji: '🚀', desc: 'Chơi Tên lửa tính toán', test: () => (state.games[2] || 0) >= 1 },
+    { id: 'hinh', name: 'Bậc thầy hình học', emoji: '🧩', desc: 'Hoàn thành chủ đề 5', test: () => chapterDone(5) },
+    { id: 'time', name: 'Chuyên gia thời gian', emoji: '⏰', desc: 'Hoàn thành chủ đề 6', test: () => chapterDone(6) },
+    { id: 'vua', name: 'Nhà vô địch học kỳ 1', emoji: '👑', desc: 'Đạt từ 80% bài kiểm tra cuối học kỳ', test: () => state.tests.some((t) => t.kind === 'final' && t.score >= 80) },
+  ];
+  function checkBadges() {
+    const fresh = [];
+    BADGES.forEach((b) => {
+      if (!state.badges[b.id] && b.test()) {
+        state.badges[b.id] = true;
+        fresh.push(b);
+        logEvent(`Nhận huy hiệu: ${b.name}`);
+      }
+    });
+    return fresh;
+  }
+  const badgeNotice = (list) => list.length
+    ? `<div class="badge-new">🏅 Huy hiệu mới: ${list.map((b) => `${b.emoji} ${esc(b.name)}`).join(', ')}</div>` : '';
+
+  // ---------- Mimo (6 trạng thái) và hình vẽ ----------
+  function owlSVG(mood = 'hi') {
+    const happy = mood === 'cheer' || mood === 'celebrate';
+    const eyes = happy
+      ? '<path d="M30 58 Q44 44 58 58" stroke="#34415A" stroke-width="3.5" fill="none"/><path d="M62 58 Q76 44 90 58" stroke="#34415A" stroke-width="3.5" fill="none"/>'
+      : `<circle cx="44" cy="56" r="16" fill="#fff" stroke="#34415A" stroke-width="3"/>
+         <circle cx="76" cy="56" r="16" fill="#fff" stroke="#34415A" stroke-width="3"/>
+         <circle cx="${mood === 'think' ? 44 : 46}" cy="${mood === 'think' ? 48 : 58}" r="6" fill="#34415A"/>
+         <circle cx="${mood === 'think' ? 76 : 74}" cy="${mood === 'think' ? 48 : 58}" r="6" fill="#34415A"/>`;
+    const mouth = mood === 'think'
+      ? '<circle cx="60" cy="88" r="4" fill="#34415A"/>'
+      : mood === 'encourage'
+        ? '<path d="M50 88 Q60 84 70 88" stroke="#34415A" stroke-width="3" fill="none"/>'
+        : '<path d="M50 84 Q60 96 70 84" stroke="#34415A" stroke-width="3" fill="none"/>';
+    const extra = mood === 'celebrate'
+      ? '<text x="6" y="22" font-size="18">✨</text><text x="94" y="18" font-size="18">⭐</text>'
+      : mood === 'explore'
+        ? '<circle cx="106" cy="112" r="9" fill="none" stroke="#34415A" stroke-width="3"/><line x1="113" y1="119" x2="119" y2="126" stroke="#34415A" stroke-width="3"/>'
+        : mood === 'guide'
+          ? '<line x1="100" y1="70" x2="100" y2="30" stroke="#34415A" stroke-width="2.5"/><polygon points="100,30 118,36 100,42" fill="#FF8FAB"/>'
+          : '';
+    return `<svg viewBox="0 0 120 130" role="img" aria-label="Mimo cú mèo">
+      <path d="M22 62 Q6 82 22 104 Q28 84 32 70Z" fill="#B49BF5"/>
+      <path d="M98 62 Q114 82 98 104 Q92 84 88 70Z" fill="#B49BF5"/>
+      <polygon points="30,38 34,14 52,32" fill="#B49BF5"/>
+      <polygon points="90,38 86,14 68,32" fill="#B49BF5"/>
+      <ellipse cx="60" cy="72" rx="40" ry="44" fill="#C9B3FF"/>
+      <ellipse cx="60" cy="82" rx="26" ry="30" fill="#EFE6FF"/>
+      ${eyes}
+      <polygon points="56,68 64,68 60,78" fill="#FFB86B"/>
+      ${mouth}
+      <circle cx="30" cy="84" r="5" fill="#FFB8C6" opacity=".7"/>
+      <circle cx="90" cy="84" r="5" fill="#FFB8C6" opacity=".7"/>
+      ${extra}
+    </svg>`;
+  }
+  function owl(mood = 'hi', text = '') {
+    const line = text || MOOD_LINE[mood] || '';
+    return `<div class="mimo mood-${mood}">${owlSVG(mood)}${line ? `<div class="bubble">${esc(line)}</div>` : ''}</div>`;
+  }
+  function setMood(mood) {
+    const el = $('#mini');
+    if (el) el.innerHTML = owlSVG(mood);
+  }
+
+  function clockSVG(h, m) {
+    const ha = (h % 12) * 30 + m * 0.5, ma = m * 6;
+    const rad = (d) => (d * Math.PI) / 180;
+    let ticks = '';
+    for (let i = 0; i < 12; i++) {
+      const a = rad(i * 30);
+      ticks += `<line x1="${100 + 84 * Math.sin(a)}" y1="${100 - 84 * Math.cos(a)}" x2="${100 + 94 * Math.sin(a)}" y2="${100 - 94 * Math.cos(a)}" stroke="#34415A" stroke-width="3"/>`;
+      const n = i === 0 ? 12 : i;
+      ticks += `<text x="${100 + 66 * Math.sin(a)}" y="${100 - 66 * Math.cos(a) + 6}" text-anchor="middle" font-size="16" font-weight="800" fill="#34415A">${n}</text>`;
+    }
+    return `<svg class="clock" viewBox="0 0 200 200" role="img" aria-label="Đồng hồ">
+      <circle cx="100" cy="100" r="96" fill="#fff" stroke="#34415A" stroke-width="4"/>
+      ${ticks}
+      <line x1="100" y1="100" x2="${100 + 50 * Math.sin(rad(ha))}" y2="${100 - 50 * Math.cos(rad(ha))}" stroke="#34415A" stroke-width="9" stroke-linecap="round"/>
+      <line x1="100" y1="100" x2="${100 + 74 * Math.sin(rad(ma))}" y2="${100 - 74 * Math.cos(rad(ma))}" stroke="#FF8FAB" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="6" fill="#34415A"/>
+    </svg>`;
+  }
+
+  // ---------- Âm thanh ----------
+  function speak(text) {
+    if (!state.sound || !('speechSynthesis' in window)) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text).replace(/\n/g, '. '));
+      u.lang = 'vi-VN';
+      u.rate = 0.9;
+      const v = speechSynthesis.getVoices().find((x) => /^vi/i.test(x.lang));
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) { /* trình duyệt không hỗ trợ */ }
+  }
+  function stopSpeak() {
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ }
+  }
+  let audioCtx = null;
+  function beep(freq, dur) {
+    if (!state.sound) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = freq; g.gain.value = 0.08;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch (e) { /* không có âm thanh */ }
+  }
+  function toggleSound() {
+    state.sound = !state.sound;
+    save();
+    $('#soundBtn').textContent = state.sound ? '🔊' : '🔇';
+    if (!state.sound) stopSpeak();
+  }
+
+  // ---------- Điều hướng ----------
+  function render() {
+    const parts = (location.hash || '#home').slice(1).split('/');
+    const page = parts[0], arg = parts[1], arg2 = parts[2];
+    document.querySelectorAll('.nav a').forEach((a) => {
+      const map = { lesson: 'lessons', game: 'games', test: 'tests' };
+      a.classList.toggle('active', a.dataset.page === (map[page] || page));
+    });
+    document.body.classList.remove('menu-open');
+    const views = {
+      home: viewHome, lessons: viewLessons, lesson: viewLesson, games: viewGames, game: viewGame,
+      tests: viewTests, test: viewTestShell, achievements: viewAchievements, parent: viewParent,
+      catch: viewCatch, wheel: viewWheel,
+    };
+    if (Q && !document.querySelector(Q.cfg.root)) Q = null;
+    $('#app').innerHTML = (views[page] || viewHome)(arg, arg2);
+    if (page === 'lessons' && arg) {
+      const el = document.getElementById(arg);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- Trang chủ ----------
+
+  // ---------- Bắt bóng ----------
+  let CB = null;
+  function viewCatch() {
+    return `<h1>🎈 Bắt bóng</h1>
+      <section class="card catch-card">
+        <p><b>Luật chơi:</b> Bắt quả bóng có đáp án đúng trước khi nó rơi xuống. Bắt sai mất một mạng. Hoàn thành 10 câu để kết thúc.</p>
+        <div class="catch-top"><span>❤️ <b id="cLives">3</b></span><span>💎 <b id="cGems">${state.gems || 0}</b></span><span>Câu <b id="cNo">0</b>/10</span></div>
+        <div class="catch-q" id="cQ"><span class="muted">Nhấn bắt đầu để chơi nhé!</span></div>
+        <div class="catch-stage" id="cStage"></div>
+        <div class="catch-start"><button class="btn" data-act="catchStart">Bắt đầu ▶</button></div>
+      </section>`;
+  }
+  function catchStart() {
+    const names = ['sumNoCarry', 'addOver10', 'subOver10', 'compare', 'compareSmall', 'compareExpr', 'trueFalse', 'kg', 'clockHour', 'pyramidMissing', 'roundTens', 'minExpr'];
+    const bank = VQ.buildQuestions(names, 60, seedNow()).filter((q) => q.type === 'mc' && q.options.length >= 2 && q.options.length <= 4);
+    CB = { qs: bank.slice(0, 10), i: 0, lives: 3, gems: 0, busy: false };
+    catchNext();
+  }
+  function catchHUD() {
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('cLives', CB.lives); set('cGems', (state.gems || 0)); set('cNo', Math.min(CB.i + 1, 10));
+  }
+  function catchNext() {
+    if (!document.getElementById('cStage')) return;
+    if (CB.lives <= 0 || CB.i >= CB.qs.length) return catchEnd();
+    const q = CB.qs[CB.i];
+    CB.busy = false;
+    document.getElementById('cQ').innerHTML = `<b>${esc(q.q)}</b>`;
+    const stage = document.getElementById('cStage');
+    stage.innerHTML = '';
+    const H = stage.clientHeight || 340;
+    CB.balls = q.options.map((opt, k) => {
+      const el = document.createElement('button');
+      el.className = 'cball';
+      el.textContent = opt;
+      el.style.left = ((k + 0.5) / q.options.length * 100) + '%';
+      el.style.top = '-60px';
+      el.style.background = ['#FFB8C6', '#A9D8FF', '#D9C8FF', '#FFE69A'][k % 4];
+      stage.appendChild(el);
+      const ball = { el, opt, y: -60, speed: 38 + Math.random() * 22, correct: opt === q.answer, alive: true };
+      el.addEventListener('click', () => catchTap(ball));
+      return ball;
+    });
+    catchHUD();
+    let last = performance.now();
+    const H_MAX = H - 50;
+    const loop = (t) => {
+      if (!document.getElementById('cStage') || CB.i !== CB.qs.indexOf(q)) return;
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      let missedCorrect = false;
+      CB.balls.forEach((b) => {
+        if (!b.alive) return;
+        b.y += b.speed * dt;
+        b.el.style.top = b.y + 'px';
+        if (b.y > H_MAX) { b.alive = false; b.el.remove(); if (b.correct) missedCorrect = true; }
+      });
+      if (missedCorrect && !CB.busy) {
+        CB.busy = true;
+        CB.lives--;
+        catchHUD();
+        setTimeout(() => { CB.i++; catchNext(); }, 900);
+        return;
+      }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+  function catchTap(ball) {
+    if (CB.busy || !ball.alive) return;
+    if (ball.correct) {
+      CB.busy = true;
+      CB.gems++;
+      state.gems = (state.gems || 0) + 1;
+      save();
+      ball.el.classList.add('pop');
+      burst(14);
+      CB.balls.forEach((b) => { if (b.alive && !b.correct) { b.alive = false; b.el.remove(); } });
+      catchHUD();
+      setTimeout(() => { CB.i++; catchNext(); }, 700);
+    } else {
+      CB.lives--;
+      ball.alive = false;
+      ball.el.classList.add('miss');
+      setTimeout(() => ball.el.remove(), 300);
+      catchHUD();
+      if (CB.lives <= 0) { CB.busy = true; setTimeout(catchEnd, 500); }
+    }
+  }
+  function catchEnd() {
+    const stage = document.getElementById('cStage');
+    if (!stage) return;
+    const won = CB.i >= CB.qs.length && CB.lives > 0;
+    state.games.catch = (state.games.catch || 0) + 1;
+    logEvent(`Chơi Bắt bóng: ${CB.gems} viên ngọc`);
+    save();
+    if (won) burst(60);
+    stage.innerHTML = '';
+    document.getElementById('cQ').innerHTML = `<div class="summary">${owl(won ? 'celebrate' : 'hi', won ? 'Giỏi quá, em bắt đúng hết!' : 'Cố lên, lần sau em làm tốt hơn!')}
+      <h2>${won ? '🎉 Hoàn thành rồi!' : '💪 Hết mạng rồi'}</h2>
+      <p>Em nhận được <b>💎 ${CB.gems}</b> viên ngọc. Tổng ngọc: <b>💎 ${state.gems || 0}</b></p></div>`;
+    document.querySelector('.catch-start').innerHTML = '<button class="btn" data-act="catchStart">Chơi lại ▶</button>';
+    catchHUD();
+  }
+
+  // ---------- Vòng quay may mắn ----------
+  const WHEEL = [
+    { k: 'sticker', label: '🎁 Sticker', color: '#FFB8C6' },
+    { k: 'stars', v: 3, label: '⭐ +3', color: '#FFE69A' },
+    { k: 'gems', v: 5, label: '💎 +5', color: '#A9D8FF' },
+    { k: 'stars', v: 1, label: '⭐ +1', color: '#B9EBCB' },
+    { k: 'gems', v: 2, label: '💎 +2', color: '#D9C8FF' },
+    { k: 'sticker', label: '🎁 Sticker', color: '#FF9F68' },
+  ];
+  let WROT = 0;
+  function viewWheel() {
+    const spun = state.wheelDay === today();
+    const labels = WHEEL.map((p, i) => `<span class="wlabel" style="transform: rotate(${i * 60 + 30}deg) translateY(-112px) rotate(${-(i * 60 + 30)}deg)">${p.label}</span>`).join('');
+    const bg = `conic-gradient(${WHEEL.map((p, i) => `${p.color} ${i * 60}deg ${(i + 1) * 60}deg`).join(', ')})`;
+    return `<h1>🎡 Vòng quay may mắn</h1>
+      <section class="card wheel-card">
+        <div class="wheel-wrap"><div class="pointer">▼</div>
+          <div class="wheel" id="wheel" style="background:${bg}; transform: rotate(${WROT}deg)">${labels}</div>
+        </div>
+        <p class="muted" id="wNote">${spun ? 'Hôm nay em đã quay rồi. Ngày mai quay tiếp nhé!' : 'Mỗi ngày được quay một lần!'}</p>
+        <button class="btn" data-act="spin" ${spun ? 'disabled' : ''}>Quay 🎡</button>
+        <div id="wheelResult"></div>
+      </section>`;
+  }
+  function spin() {
+    if (state.wheelDay === today()) return;
+    const idx = Math.floor(Math.random() * WHEEL.length);
+    const a0 = idx * 60 + 30;
+    const extra = ((360 - a0) - (WROT % 360) + 360) % 360;
+    WROT += 1800 + extra;
+    const wheel = document.getElementById('wheel');
+    if (wheel) wheel.style.transform = `rotate(${WROT}deg)`;
+    const btn = document.querySelector('[data-act="spin"]');
+    if (btn) btn.disabled = true;
+    setTimeout(() => {
+      const prize = WHEEL[idx];
+      let text = '';
+      if (prize.k === 'sticker') {
+        const owned = new Set(state.rewards.map((r) => r.e));
+        const pool = STICKERS.filter((x) => !owned.has(x.e));
+        const list = pool.length ? pool : STICKERS;
+        const pick = list[Math.floor(Math.random() * list.length)];
+        state.rewards.push(pick);
+        text = `Em nhận được sticker <b>${pick.e} ${esc(pick.n)}</b>!`;
+      } else if (prize.k === 'stars') {
+        state.bonusStars = (state.bonusStars || 0) + prize.v;
+        text = `Em nhận thêm <b>${prize.v} ⭐</b>!`;
+      } else {
+        state.gems = (state.gems || 0) + prize.v;
+        text = `Em nhận thêm <b>${prize.v} 💎</b>!`;
+      }
+      state.wheelDay = today();
+      logEvent(`Vòng quay: ${prize.label}`);
+      save();
+      burst(70);
+      const res = document.getElementById('wheelResult');
+      if (res) res.innerHTML = `<p class="pop good-msg">🎉 ${text}</p>`;
+      const note = document.getElementById('wNote');
+      if (note) note.textContent = 'Hôm nay em đã quay rồi. Ngày mai quay tiếp nhé!';
+    }, 4300);
+  }
+
+  // ---------- Phần thưởng, hộp quà, hiệu ứng ----------
+  const STICKERS = [
+    { e: '🐶', n: 'Chú chó con' }, { e: '🐱', n: 'Mèo con' }, { e: '🦊', n: 'Cáo nhỏ' }, { e: '🐼', n: 'Gấu trúc' },
+    { e: '🦄', n: 'Kỳ lân' }, { e: '🐥', n: 'Gà con' }, { e: '🐸', n: 'Ếch xanh' }, { e: '🐙', n: 'Bạch tuộc' },
+    { e: '🦉', n: 'Cú Mimo' }, { e: '🚀', n: 'Tên lửa' }, { e: '🎈', n: 'Bóng bay' }, { e: '👑', n: 'Vương miện' },
+  ];
+  const GIFTS = [
+    { stars: 5, e: '🎈', n: 'Bóng bay' }, { stars: 15, e: '🦄', n: 'Kỳ lân' },
+    { stars: 30, e: '🐥', n: 'Gà con' }, { stars: 50, e: '👑', n: 'Vương miện' },
+  ];
+  const today = () => new Date().toLocaleDateString('en-CA');
+  function burst(n) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = ['#FFB8C6', '#A9D8FF', '#D9C8FF', '#FFE69A', '#B9EBCB', '#FF9F68'];
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('span');
+      el.className = 'confetti';
+      el.style.left = (Math.random() * 100) + 'vw';
+      el.style.background = colors[i % colors.length];
+      el.style.animationDelay = (Math.random() * 0.4) + 's';
+      el.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+  }
+  function boxHTML(justOpened) {
+    const opened = state.boxDay === today();
+    const last = state.rewards[state.rewards.length - 1];
+    return `<div class="box-row">
+        <div class="box-emoji ${opened ? '' : 'shake'}">🎁</div>
+        <div>
+          <h2>Hộp quà bí mật</h2>
+          <p class="muted">${opened ? 'Hôm nay em đã mở hộp rồi. Ngày mai mở tiếp nhé!' : 'Mỗi ngày mở một hộp, nhận một món quà ngẫu nhiên!'}</p>
+          ${opened
+            ? (last ? `<p class="${justOpened ? 'pop' : ''}">Quà hôm nay: <b>${last.e} ${esc(last.n)}</b></p>` : '')
+            : '<button class="btn" data-act="openBox">Mở hộp quà 🎁</button>'}
+        </div>
+      </div>`;
+  }
+  function openBox() {
+    if (state.boxDay === today()) return;
+    const owned = new Set(state.rewards.map((r) => r.e));
+    const pool = STICKERS.filter((x) => !owned.has(x.e));
+    const list = pool.length ? pool : STICKERS;
+    const pick = list[Math.floor(Math.random() * list.length)];
+    state.rewards.push(pick);
+    state.boxDay = today();
+    logEvent(`Nhận quà: ${pick.n}`);
+    save();
+    burst(80);
+    const card = document.querySelector('.box-card');
+    if (card) card.innerHTML = boxHTML(true);
+  }
+  function giftsHTML() {
+    const stars = totalStars();
+    const next = GIFTS.find((g) => stars < g.stars);
+    const stickerSet = STICKERS.map((s) => {
+      const got = state.rewards.some((r) => r.e === s.e);
+      return `<div class="gift ${got ? '' : 'locked'}"><div class="g-e">${got ? s.e : '❔'}</div><div class="muted">${got ? esc(s.n) : '???'}</div></div>`;
+    }).join('');
+    return `<section class="card">
+        <h2>🎁 Kho quà</h2>
+        <p class="muted">${next ? `Còn ${next.stars - stars} ⭐ nữa để nhận ${next.e} ${esc(next.n)}.` : 'Em đã mở hết quà tích sao!'}</p>
+        <div class="gift-grid">${GIFTS.map((g) => `<div class="gift ${stars >= g.stars ? '' : 'locked'}"><div class="g-e">${stars >= g.stars ? g.e : '🔒'}</div><b>${g.stars} ⭐</b><div class="muted">${esc(g.n)}</div></div>`).join('')}</div>
+        <h3>Bộ sưu tập sticker (${state.rewards.length}/${STICKERS.length})</h3>
+        <div class="gift-grid">${stickerSet}</div>
+      </section>`;
+  }
+
+  function viewHome() {
+    const done = doneCount();
+    const next = VQ.LESSONS.find((l) => lessonStatus(l.id) !== 'done');
+    const mood = done >= 36 ? 'celebrate' : 'hi';
+    const greet = HELLO[done % HELLO.length];
+    return `
+    <section class="card hero">
+      <div>
+        <h1>🌈 VƯƠNG QUỐC TOÁN HỌC</h1>
+        <p class="slogan">“Mỗi ngày một chút – Giỏi Toán thật vui!”</p>
+        <p class="muted">Lớp 2 · Học kỳ 1 · Bộ Kết nối tri thức với cuộc sống</p>
+      </div>
+      ${owl(mood, greet)}
+    </section>
+    <section class="card box-card">${boxHTML(false)}</section>
+    <div class="big-buttons">
+      <a class="big-btn b-pink" href="#lessons">📚 Bắt đầu học</a>
+      <a class="big-btn b-blue" href="#games">🎮 Chơi trò chơi</a>
+      <a class="big-btn b-purple" href="#tests">📝 Kiểm tra kiến thức</a>
+      <a class="big-btn b-yellow" href="#achievements">🏆 Thành tích của em</a>
+    </div>
+    <section class="card">
+      <h2>🗺️ Bản đồ hành trình học tập</h2>
+      ${bar(done / 36)}
+      <p>Đã học <b>${done}/36</b> bài · ⭐ <b>${totalStars()}</b> sao</p>
+      <div class="kingdoms">
+        ${VQ.CHAPTERS.map((c) => `
+          <a class="kingdom" href="#lessons/ch${c.id}" style="background:${c.color}">
+            <div class="k-emoji">${c.emoji}</div>
+            <div class="k-name">${esc(c.short)}</div>
+            <div class="k-prog">${chapterCount(c.id)}/${chapterLessons(c.id).length} bài</div>
+          </a>`).join('')}
+      </div>
+    </section>
+    <section class="card">
+      <h2>⭐ Bài học đề xuất tiếp theo</h2>
+      ${next
+        ? `<p>Bài ${next.id}: <b>${esc(next.title)}</b></p><a class="btn big pink" href="#lesson/${next.id}">Vào học ▶</a>`
+        : '<p>Em đã hoàn thành tất cả 36 bài! Hãy thử bài kiểm tra cuối học kỳ nhé.</p><a class="btn big" href="#test/final">Kiểm tra cuối học kỳ</a>'}
+    </section>
+    <section class="card">
+      <h2>💬 Góc động viên từ Mimo</h2>
+      <p>${done === 0
+        ? 'Đừng lo nếu làm sai nhé. Sai cũng là một cách để học giỏi hơn!'
+        : 'Em làm rất tốt! Hãy tiếp tục khám phá vương quốc nào!'}</p>
+    </section>`;
+  }
+
+  // ---------- Danh sách bài ----------
+  function viewLessons() {
+    return VQ.CHAPTERS.map((c) => `
+      <section>
+        <div class="chapter-head" id="ch${c.id}">
+          <span class="ch-emoji">${c.emoji}</span>
+          <h2>${esc(c.title)}</h2>
+          <span class="muted">(${chapterCount(c.id)}/${chapterLessons(c.id).length})</span>
+        </div>
+        <div class="lesson-grid">
+          ${chapterLessons(c.id).map((l) => {
+            const st = lessonStatus(l.id);
+            return `
+            <div class="lesson-card" style="--accent:${c.color}">
+              <span class="num">Bài ${l.id}</span>
+              <h3>${esc(l.title)}</h3>
+              <span class="status s-${st}">${STATUS_TXT[st]}</span>
+              <a class="btn" href="#lesson/${l.id}">Vào học</a>
+            </div>`;
+          }).join('')}
+        </div>
+      </section>`).join('');
+  }
+
+  // ---------- Trang một bài học ----------
+  function viewLesson(id) {
+    const lesson = VQ.lessonById(+id);
+    if (!lesson) return '<div class="card"><p>Không tìm thấy bài học này.</p></div>';
+    const ch = VQ.CHAPTERS.find((c) => c.id === lesson.ch);
+    const s = ch.starter;
+    const examples = VQ.lessonBank(lesson.id, 2024 + lesson.id).slice(0, 3);
+    const prev = VQ.lessonById(lesson.id - 1), next = VQ.lessonById(lesson.id + 1);
+    const st = lessonStatus(lesson.id);
+    return `
+    <div style="--accent:${ch.color}">
+      <a class="back" href="#lessons/ch${ch.id}">← ${esc(ch.short)}</a>
+      <header class="lesson-head">
+        <span class="chip">Bài ${lesson.id}</span>
+        <span class="muted">Sách trang ${lesson.page}</span>
+        <h1>${esc(lesson.title)}</h1>
+        <span class="status s-${st}">${STATUS_TXT[st]}</span>
+      </header>
+
+      <section class="card">
+        <h2>🦉 Khởi động</h2>
+        ${owl('hi', ch.story)}
+        <p class="prompt-s"><b>Câu hỏi khởi động:</b> ${esc(s.q)}</p>
+        <div class="options">${s.opts.map((o) => `<button class="opt" data-act="starter" data-ch="${ch.id}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+        <div id="sfb" class="feedback"></div>
+      </section>
+
+      <section class="card">
+        <h2>📖 Kiến thức cần nhớ</h2>
+        <p class="know">${esc(lesson.know)}</p>
+        <ol class="steps">${lesson.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
+        <button class="btn ghost" data-act="speak" data-text="${esc(lesson.know + ' ' + lesson.steps.join('. '))}">🔊 Nghe đọc</button>
+        <button class="btn ghost" data-act="stopSpeak">⏹ Dừng đọc</button>
+      </section>
+
+      <section class="card">
+        <h2>✏️ Ví dụ mẫu</h2>
+        ${owl('guide')}
+        ${examples.map((q, i) => `
+          <div class="example">
+            <b>Ví dụ ${i + 1}:</b> ${esc(q.q)} → <b>${esc(q.answer)}</b>
+            <pre>${esc(q.explain)}</pre>
+          </div>`).join('')}
+      </section>
+
+      <section class="card" id="practice">
+        <h2>🎯 Luyện tập (25 câu)</h2>
+        <div id="practice-root">${practiceStart(lesson.id)}</div>
+      </section>
+
+      <section class="card">
+        <h2>📝 Kiểm tra bài (10 câu)</h2>
+        <a class="btn purple" href="#test/lesson/${lesson.id}">Làm bài kiểm tra</a>
+      </section>
+
+      <nav class="pager">
+        ${prev ? `<a class="btn ghost" href="#lesson/${prev.id}">← Bài ${prev.id}</a>` : '<span></span>'}
+        ${next ? `<a class="btn" href="#lesson/${next.id}">Bài ${next.id} →</a>` : ''}
+      </nav>
+    </div>`;
+  }
+
+  function practiceStart(id) {
+    return `<p class="muted">Ba cấp độ: Khởi động (5 câu) · Khám phá (10 câu) · Thử thách (10 câu)</p>
+      <button class="btn big pink" data-act="startPractice" data-id="${id}">Vào học ▶</button>`;
+  }
+
+  // ---------- Trò chơi ----------
+  function viewGames() {
+    return `<h1>🎮 Vương quốc trò chơi</h1>
+      <div class="grid-cards">
+        ${VQ.GAMES.map((g) => `
+          <a class="game-card" href="#game/${g.id}" style="background:${g.color}">
+            <div class="g-emoji">${g.emoji}</div>
+            <h3>${esc(g.name)}</h3>
+            <p>${esc(g.rules)}</p>
+            <span class="muted">Đã chơi ${state.games[g.id] || 0} lần</span>
+          </a>`).join('')}
+        <a class="game-card" href="#catch" style="background:#A9D8FF">
+          <div class="g-emoji">🎈</div>
+          <h3>Bắt bóng</h3>
+          <p>Bắt quả bóng có đáp án đúng trước khi nó rơi xuống. Mỗi lần bắt đúng được một viên ngọc.</p>
+          <span class="muted">Đã chơi ${state.games.catch || 0} lần · 💎 ${state.gems || 0}</span>
+        </a>
+        <a class="game-card" href="#wheel" style="background:#FFE69A">
+          <div class="g-emoji">🎡</div>
+          <h3>Vòng quay may mắn</h3>
+          <p>Mỗi ngày được quay một lần để nhận sticker, sao hoặc ngọc.</p>
+          <span class="muted">${state.wheelDay === today() ? 'Hôm nay đã quay' : 'Hôm nay còn 1 lượt quay'}</span>
+        </a>
+      </div>`;
+  }
+  function viewGame(id) {
+    const g = VQ.GAMES.find((x) => x.id === +id);
+    if (!g) return '<div class="card"><p>Không tìm thấy trò chơi.</p></div>';
+    return `<div class="quiz-shell">
+      <a class="back" href="#games">← Trò chơi</a>
+      <h1>${g.emoji} ${esc(g.name)}</h1>
+      <div class="rules-box"><b>Luật chơi:</b> ${esc(g.rules)} Mỗi trò chơi có ${g.n} câu hỏi.</div>
+      ${owl('explore')}
+      <div class="card" id="quiz-root" style="margin-top:14px">
+        <button class="btn big mint" data-act="startGame" data-id="${g.id}">Bắt đầu chơi ▶</button>
+      </div></div>`;
+  }
+
+  // ---------- Kiểm tra ----------
+  function viewTests() {
+    const recent = state.tests.slice(0, 8);
+    return `<h1>📝 Kiểm tra kiến thức</h1>
+      <section class="card">
+        <h2>🏁 Kiểm tra cuối học kỳ 1 (30 câu)</h2>
+        <a class="btn big purple" href="#test/final">Làm bài kiểm tra cuối kỳ</a>
+      </section>
+      <section class="card">
+        <h2>🗺️ Kiểm tra từng chủ đề (15 câu)</h2>
+        <div class="grid-cards">
+          ${VQ.CHAPTERS.map((c) => `
+            <a class="game-card" href="#test/chapter/${c.id}" style="background:${c.color}">
+              <div class="g-emoji">${c.emoji}</div><h3>${esc(c.short)}</h3>
+            </a>`).join('')}
+        </div>
+      </section>
+      <section class="card">
+        <h2>📘 Kiểm tra từng bài (10 câu)</h2>
+        <div class="test-grid">
+          ${VQ.LESSONS.map((l) => `<a href="#test/lesson/${l.id}">Bài ${l.id}</a>`).join('')}
+        </div>
+      </section>
+      <section class="card">
+        <h2>🕘 Kết quả gần đây</h2>
+        ${recent.length ? `<table><tr><th>Bài kiểm tra</th><th>Đúng</th><th>Tỷ lệ</th><th>Ngày</th></tr>
+          ${recent.map((t) => `<tr><td>${esc(t.title)}</td><td>${t.correct}/${t.n}</td><td>${t.score}%</td><td>${esc(t.date)}</td></tr>`).join('')}
+          </table>` : '<p class="muted">Em chưa làm bài kiểm tra nào.</p>'}
+      </section>`;
+  }
+  function viewTestShell(kind, arg) {
+    const titles = { lesson: 'Kiểm tra bài', chapter: 'Kiểm tra chủ đề', final: 'Kiểm tra cuối học kỳ 1' };
+    const count = { lesson: 10, chapter: 15, final: 30 }[kind] || 10;
+    return `<div class="quiz-shell">
+      <a class="back" href="#tests">← Kiểm tra</a>
+      <h1>📝 ${titles[kind] || 'Kiểm tra'}${arg ? ` ${esc(arg)}` : ''}</h1>
+      <div class="rules-box">Bài có ${count} câu. Làm xong mới có kết quả. Em có thể xem lại các câu sai ở cuối bài.</div>
+      <div class="card" id="quiz-root" style="margin-top:14px">
+        <button class="btn big purple" data-act="startTest" data-kind="${kind}" data-arg="${esc(arg || '')}">Bắt đầu làm bài ▶</button>
+      </div></div>`;
+  }
+
+  // ---------- Thành tích ----------
+  function viewAchievements() {
+    const games = Object.values(state.games).reduce((s, x) => s + x, 0);
+    const kinds = Object.values(state.kinds);
+    const n = kinds.reduce((s, x) => s + x.n, 0), ok = kinds.reduce((s, x) => s + x.ok, 0);
+    const acc = n ? Math.round((ok / n) * 100) : 0;
+    return `<h1>🏆 Thành tích của em</h1>
+      <section class="card">
+        <div class="stat-grid">
+          <div><span>Bài đã học</span><b>${doneCount()}/36</b></div>
+          <div><span>Số sao</span><b>⭐ ${totalStars()}</b></div>
+          <div><span>Trò chơi đã chơi</span><b>${games}</b></div>
+          <div><span>Tỷ lệ đúng</span><b>${acc}%</b></div>
+        </div>
+        <h2>Huy hiệu</h2>
+        <div class="badges">
+          ${BADGES.map((b) => `
+            <div class="badge ${state.badges[b.id] ? '' : 'locked'}">
+              <div class="b-e">${b.emoji}</div>
+              <b>${esc(b.name)}</b>
+              <div class="muted">${esc(b.desc)}</div>
+            </div>`).join('')}
+        </div>
+      </section>
+      ${giftsHTML()}
+      <section class="card">
+        <h2>🗺️ Tiến độ từng chủ đề</h2>
+        ${VQ.CHAPTERS.map((c) => `<div><b>${esc(c.short)}</b> · ${chapterCount(c.id)}/${chapterLessons(c.id).length} bài${bar(chapterCount(c.id) / chapterLessons(c.id).length)}</div>`).join('')}
+      </section>
+      <section class="card">
+        <h2>🕘 Lịch sử học tập</h2>
+        ${state.history.length
+          ? `<ul>${state.history.slice(0, 15).map((h) => `<li>${esc(h.t)} – ${esc(h.text)}</li>`).join('')}</ul>`
+          : '<p class="muted">Chưa có hoạt động nào. Hãy vào học một bài nhé!</p>'}
+      </section>`;
+  }
+
+  // ---------- Góc phụ huynh ----------
+  function viewParent() {
+    const done = doneCount(), doing = VQ.LESSONS.filter((l) => lessonStatus(l.id) === 'doing').length;
+    const rows = Object.entries(state.kinds).map(([k, v]) => ({ k, n: v.n, pct: v.n ? Math.round((v.ok / v.n) * 100) : 0 }));
+    const weak = rows.filter((r) => r.n >= 3).sort((a, b) => a.pct - b.pct).slice(0, 3);
+    const tip = weak.length
+      ? weak.map((w) => `<li>Nên ôn lại dạng <b>${esc(VQ.KIND_NAME[w.k] || w.k)}</b> (đúng ${w.pct}%). Cho bé làm lại các bài luyện tập liên quan.</li>`).join('')
+      : '<li>Chưa đủ dữ liệu. Bé cần làm thêm vài bài để có gợi ý.</li>';
+    return `<h1>👨‍👩‍👧 Góc phụ huynh</h1>
+      <section class="card">
+        <div class="stat-grid">
+          <div><span>Đã học</span><b>${done}</b></div>
+          <div><span>Đang học</span><b>${doing}</b></div>
+          <div><span>Chưa học</span><b>${36 - done - doing}</b></div>
+          <div><span>Bài kiểm tra đã làm</span><b>${state.tests.length}</b></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Tiến độ theo chủ đề</h2>
+        ${VQ.CHAPTERS.map((c) => `<div>${c.emoji} <b>${esc(c.short)}</b>: ${chapterCount(c.id)}/${chapterLessons(c.id).length} bài${bar(chapterCount(c.id) / chapterLessons(c.id).length)}</div>`).join('')}
+      </section>
+      <section class="card">
+        <h2>Kết quả các bài kiểm tra</h2>
+        ${state.tests.length ? `<table><tr><th>Bài</th><th>Đúng</th><th>Tỷ lệ</th><th>Ngày</th></tr>
+          ${state.tests.slice(0, 15).map((t) => `<tr><td>${esc(t.title)}</td><td>${t.correct}/${t.n}</td><td>${t.score}%</td><td>${esc(t.date)}</td></tr>`).join('')}
+          </table>` : '<p class="muted">Chưa có kết quả kiểm tra.</p>'}
+      </section>
+      <section class="card">
+        <h2>Các dạng bài bé hay trả lời sai</h2>
+        <table><tr><th>Dạng bài</th><th>Số câu đã làm</th><th>Tỷ lệ đúng</th></tr>
+          ${rows.length ? rows.map((r) => `<tr><td>${esc(VQ.KIND_NAME[r.k] || r.k)}</td><td>${r.n}</td><td>${r.pct}%</td></tr>`).join('') : '<tr><td colspan="3" class="muted">Chưa có dữ liệu.</td></tr>'}
+        </table>
+        <h2 style="margin-top:14px">Gợi ý nên ôn tập</h2>
+        <ul>${tip}</ul>
+      </section>
+      <section class="card reset-zone">
+        <p class="muted">Trang này không yêu cầu đăng nhập và không lưu thông tin cá nhân của bé. Dữ liệu chỉ lưu trên thiết bị này.</p>
+        <button class="btn danger" data-act="resetAsk">🗑️ Đặt lại tiến độ</button>
+      </section>`;
+  }
+
+  // ---------- Khởi động: câu hỏi nhanh ----------
+  function checkStarter(btn) {
+    const ch = VQ.CHAPTERS.find((c) => c.id === +btn.dataset.ch);
+    const ok = btn.dataset.val === ch.starter.ans;
+    document.querySelectorAll('#app .opt').forEach((b) => {
+      if (b.dataset.act === 'starter') {
+        if (b.dataset.val === ch.starter.ans) b.classList.add('good');
+        else if (b === btn) b.classList.add('bad');
+      }
+    });
+    $('#sfb').innerHTML = ok
+      ? '<div class="good-msg">🎉 Đúng rồi! Em khởi động tốt lắm!</div>'
+      : '<div class="soft-msg">😊 Không sao nhé! Đáp án đúng là ' + esc(ch.starter.ans) + '. Em thử câu luyện tập bên dưới nhé!</div>';
+    if (ok) { beep(880, 0.15); speak('Đúng rồi! Em làm tốt lắm!'); }
+    else beep(220, 0.2);
+  }
+
+  // ---------- Bài luyện tập ----------
+  function startPractice(id) {
+    const lesson = VQ.lessonById(id);
+    const prev = state.lessons[id] || {};
+    state.lessons[id] = Object.assign({}, prev, { status: prev.status === 'done' ? 'done' : 'doing' });
+    save();
+    startQuiz({
+      mode: 'practice', root: '#practice-root', emoji: '🎯', title: `Bài ${id}: ${lesson.title}`,
+      qs: VQ.lessonBank(id, seedNow()),
+      onExit: () => { const r = $('#practice-root'); if (r) r.innerHTML = practiceStart(id); },
+      restart: () => startPractice(id),
+      finish: (sum) => {
+        const stars = starsOf(sum.acc);
+        const prevRec = state.lessons[id] || {};
+        state.lessons[id] = {
+          status: 'done', best: Math.max(prevRec.best || 0, sum.acc), stars: Math.max(prevRec.stars || 0, stars),
+        };
+        logEvent(`Hoàn thành Bài ${id} – ${sum.acc}% đúng ngay lần đầu`);
+        const fresh = checkBadges();
+        save();
+        const nextL = VQ.lessonById(id + 1);
+        return {
+          extra: `<div class="knowbox"><b>📖 Kiến thức cần nhớ:</b> ${esc(lesson.know)}<pre class="explain">${esc(lesson.steps.join('\n'))}</pre></div>${badgeNotice(fresh)}`,
+          actions: `<button class="btn mint" data-act="restart">🔁 Học lại</button>
+            ${nextL ? `<a class="btn pink" href="#lesson/${nextL.id}">Bài tiếp theo ▶</a>` : ''}
+            <a class="btn ghost" href="#lessons">Danh sách bài</a>`,
+          stars,
+        };
+      },
+    });
+  }
+
+  // ---------- Trò chơi ----------
+  function startGame(id) {
+    const g = VQ.GAMES.find((x) => x.id === id);
+    startQuiz({
+      mode: 'game', root: '#quiz-root', emoji: g.emoji, title: g.name,
+      theme: id === 2 ? 'rocket' : id === 1 ? 'chest' : null,
+      lives: id === 7 ? 3 : 0,
+      qs: VQ.buildQuestions(g.names, g.n, seedNow()),
+      exitHash: '#games',
+      restart: () => startGame(id),
+      finish: (sum) => {
+        state.games[id] = (state.games[id] || 0) + 1;
+        logEvent(`Chơi ${g.name}: ${sum.correct}/${sum.n} câu đúng`);
+        const fresh = checkBadges();
+        save();
+        return {
+          extra: `<p class="muted">${esc(g.rules)}</p>${badgeNotice(fresh)}`,
+          actions: `<button class="btn mint" data-act="restart">🔁 Chơi lại</button>
+            <a class="btn ghost" href="#games">Trò chơi khác</a>`,
+        };
+      },
+    });
+  }
+
+  // ---------- Kiểm tra ----------
+  function startTest(kind, arg) {
+    const seed = seedNow();
+    let qs, title;
+    if (kind === 'lesson') {
+      const l = VQ.lessonById(+arg);
+      qs = VQ.lessonTest(l.id, seed);
+      title = `Kiểm tra Bài ${l.id}: ${l.title}`;
+    } else if (kind === 'chapter') {
+      const c = VQ.CHAPTERS.find((x) => x.id === +arg);
+      qs = VQ.chapterTest(c.id, seed);
+      title = `Kiểm tra ${c.short}`;
+    } else {
+      qs = VQ.finalTest(seed);
+      title = 'Kiểm tra cuối học kỳ 1';
+    }
+    startQuiz({
+      mode: 'test', root: '#quiz-root', emoji: '📝', title, qs, exitHash: '#tests',
+      restart: () => startTest(kind, arg),
+      finish: (sum) => {
+        state.tests.unshift({ kind, title, score: sum.acc, correct: sum.correct, n: sum.n, date: new Date().toLocaleDateString('vi-VN') });
+        state.tests = state.tests.slice(0, 30);
+        logEvent(`${title}: ${sum.acc}%`);
+        const fresh = checkBadges();
+        save();
+        return {
+          extra: badgeNotice(fresh),
+          actions: `<button class="btn purple" data-act="restart">🔁 Làm lại bài kiểm tra</button>
+            <a class="btn ghost" href="#tests">Về trang kiểm tra</a>`,
+        };
+      },
+    });
+  }
+
+  // ---------- Bộ máy làm bài dùng chung ----------
+  function recordAnswer(kind, ok) {
+    const k = state.kinds[kind] || (state.kinds[kind] = { n: 0, ok: 0 });
+    k.n++;
+    if (ok) k.ok++;
+    save();
+  }
+
+  function startQuiz(cfg) {
+    Q = { cfg, qs: cfg.qs, i: 0, attempts: 0, locked: false, firstOk: undefined, rec: [], streak: 0, bestStreak: 0, gems: 0, seq: [], sel: [], lives: cfg.lives || 0 };
+    drawQuiz();
+  }
+
+  const SHAPE_SVG = {
+    tri: '<polygon points="30,6 56,54 4,54" fill="#A9D8FF" stroke="#34415A" stroke-width="3"/>',
+    quad: '<polygon points="10,14 52,8 56,50 8,54" fill="#B9EBCB" stroke="#34415A" stroke-width="3"/>',
+    zig: '<polyline points="4,50 18,12 32,50 46,12 58,50" fill="none" stroke="#FF8FAB" stroke-width="4" stroke-linejoin="round"/>',
+    circle: '<circle cx="30" cy="30" r="24" fill="#FFE69A" stroke="#34415A" stroke-width="3"/>',
+  };
+
+  function answerArea(q) {
+    if (q.type === 'svgmc') {
+      return `<div class="options">${q.options.map((id) => `<button class="opt shape-opt" data-act="answer" data-val="${esc(id)}" aria-label="${esc(id)}"><svg viewBox="0 0 60 60">${SHAPE_SVG[id]}</svg></button>`).join('')}</div>`;
+    }
+    if (q.type === 'grid') {
+      return `<div class="options grid12">${q.options.map((o) => `<button class="opt" data-act="answer" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    }
+    if (q.type === 'select') {
+      return `<p id="seq" class="seq">Đã chọn: —</p>
+        <div class="options">${q.options.map((o) => `<button class="opt" data-act="toggle" data-val="${esc(o)}">${esc(o)} ${esc(q.unit)}</button>`).join('')}</div>
+        <p><button class="btn" data-act="checkSelect">Kiểm tra ✔</button>
+        <button class="btn ghost" data-act="undoPick">↶ Chọn lại</button></p>`;
+    }
+    if (q.type === 'mc') {
+      return `<div class="options">${q.options.map((o) => `<button class="opt" data-act="answer" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    }
+    if (q.type === 'order') {
+      return `<p id="seq" class="seq">Chạm lần lượt các số theo thứ tự</p>
+        <div class="options">${q.options.map((o) => `<button class="opt" data-act="pick" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+        <p><button class="btn ghost" data-act="undoPick">↶ Chọn lại từ đầu</button></p>`;
+    }
+    if (q.type === 'multi') {
+      return `<div class="multi">${q.labels.map((l, i) => `<label class="multi-row"><span>${esc(l)}</span> <input class="multi-inp" data-i="${i}" type="number" inputmode="numeric" placeholder="?" autocomplete="off" aria-label="${esc(l)}" style="width:110px"></label>`).join('')}</div>
+        <div class="input-row"><button class="btn" data-act="submitMulti">Trả lời ✔</button></div>`;
+    }
+    return `<div class="input-row"><input id="ans" type="number" inputmode="numeric" placeholder="?" autocomplete="off" aria-label="Đáp án"><button class="btn" data-act="submitInput">Trả lời ✔</button></div>`;
+  }
+
+  function drawQuiz() {
+    if (!Q) return;
+    const root = $(Q.cfg.root);
+    if (!root) { Q = null; return; }
+    if (Q.i >= Q.qs.length) return finishQuiz(root);
+    Q.seq = [];
+    Q.sel = [];
+    const q = Q.qs[Q.i], n = Q.qs.length, mode = Q.cfg.mode;
+    const right = mode === 'game'
+      ? `🔥 Chuỗi: ${Q.streak}` : mode === 'practice' ? `Cấp ${q.level}` : 'Kiểm tra';
+    const gems = mode === 'game' ? ` · 💎 ${Q.gems}` : '';
+    root.innerHTML = `
+      <div class="quiz">
+        <div class="qhead"><span>${Q.cfg.emoji || ''} ${esc(Q.cfg.title)}</span><span class="qcount">Câu ${Q.i + 1}/${n} · ${right}${gems}</span></div>
+        ${bar(Q.i / n)}
+        ${themeHtml(Q.cfg, n)}
+        <div class="qcard">
+          <div class="mini" id="mini">${owlSVG('think')}</div>
+          ${q.clock ? clockSVG(q.clock.h, q.clock.m) : ''}
+          ${q.svgHtml ? `<div class="qsvg" style="text-align:center;margin:8px 0">${q.svgHtml}</div>` : ''}
+          <p class="prompt">${esc(q.q)} <button class="icon-btn-sm" data-act="speak" data-text="${esc(q.q)}" aria-label="Nghe câu hỏi">🔊</button></p>
+          ${answerArea(q)}
+          <div id="fb" class="feedback" aria-live="polite"></div>
+          <div class="qfoot">
+            <button class="btn ghost" data-act="exitQuiz">✖ Thoát</button>
+            <button class="btn hidden" id="nextBtn" data-act="nextQ">Câu tiếp theo ➜</button>
+          </div>
+        </div>
+      </div>`;
+    const inp = $('#ans');
+    if (inp) inp.focus();
+  }
+
+  function showFb(html) { const f = $('#fb'); if (f) f.innerHTML = html; }
+  function showNext() { const b = $('#nextBtn'); if (b) b.classList.remove('hidden'); }
+  function markOptions(answer, given) {
+    document.querySelectorAll('.quiz .opt[data-act="answer"]').forEach((b) => {
+      if (b.dataset.val === answer) b.classList.add('good');
+      else if (b.dataset.val === given) b.classList.add('bad');
+    });
+  }
+
+  function pickOrder(btn) {
+    if (!Q || Q.locked || btn.disabled) return;
+    const q = Q.qs[Q.i];
+    Q.seq.push(btn.dataset.val);
+    btn.disabled = true;
+    btn.classList.add('picked');
+    const s = $('#seq');
+    if (s) s.textContent = Q.seq.join(' → ');
+    if (Q.seq.length === q.options.length) quizAnswer(Q.seq.join(', '));
+  }
+  function undoOrder() {
+    if (!Q || Q.locked) return;
+    Q.seq = [];
+    Q.sel = [];
+    document.querySelectorAll('.quiz .opt[data-act="pick"], .quiz .opt[data-act="toggle"]').forEach((b) => { b.disabled = false; b.classList.remove('picked'); });
+    const s = $('#seq');
+    if (s) s.textContent = Q.qs[Q.i].type === 'select' ? 'Đã chọn: —' : 'Chạm lần lượt các số theo thứ tự';
+  }
+
+  function toggleSelect(btn) {
+    if (!Q || Q.locked) return;
+    const q = Q.qs[Q.i], v = btn.dataset.val, at = Q.sel.indexOf(v);
+    if (at >= 0) { Q.sel.splice(at, 1); btn.classList.remove('picked'); }
+    else {
+      if (Q.sel.length >= q.needed) return;
+      Q.sel.push(v); btn.classList.add('picked');
+    }
+    const s = $('#seq');
+    if (s) s.textContent = Q.sel.length ? 'Đã chọn: ' + Q.sel.join(' + ') : 'Đã chọn: —';
+  }
+
+  function checkSelect() {
+    if (!Q || Q.locked) return;
+    const q = Q.qs[Q.i];
+    if (Q.sel.length !== q.needed) { showFb(`<div class="soft-msg">Em hãy chọn đúng ${q.needed} món nhé!</div>`); return; }
+    quizAnswer(Q.sel.map(Number).sort((a, b) => a - b).join(', '));
+  }
+
+  function submitMulti() {
+    if (!Q || Q.locked) return;
+    const vals = [...document.querySelectorAll('.quiz .multi-inp')].map((i) => i.value.trim());
+    if (vals.some((v) => v === '')) { showFb('<div class="soft-msg">Em hãy điền đủ tất cả các ô nhé!</div>'); return; }
+    quizAnswer(vals.join(', '));
+  }
+
+  // Hình minh họa cho từng trò chơi: tên lửa bay lên, hàng rương kho báu
+  function themeHtml(cfg, n) {
+    if (cfg.lives) {
+      return `<div class="lives" aria-label="Số mạng còn lại">${'❤️'.repeat(Q.lives)}${'🖤'.repeat(cfg.lives - Q.lives)}</div>`;
+    }
+    if (cfg.theme === 'rocket') {
+      const pct = Math.min(96, Math.round((Q.gems / n) * 100));
+      return `<div class="rocket-track"><span class="rocket" style="left:${pct}%">🚀</span><span class="sky">☁️ ⭐ 🌙</span></div>`;
+    }
+    if (cfg.theme === 'chest') {
+      const cells = Q.qs.map((_, i) => {
+        if (i < Q.i) return Q.rec[i] && Q.rec[i].ok ? '💎' : '🕳️';
+        return i === Q.i ? '🎁' : '📦';
+      });
+      return `<div class="chests" aria-label="Rương kho báu">${cells.map((c) => `<span>${c}</span>`).join('')}</div>`;
+    }
+    return '';
+  }
+
+  function quizAnswer(raw) {
+    if (!Q || Q.locked) return;
+    const q = Q.qs[Q.i], mode = Q.cfg.mode;
+    let ok;
+    if (q.type === 'mc' || q.type === 'order' || q.type === 'select' || q.type === 'svgmc' || q.type === 'grid') {
+      ok = String(raw) === q.answer;
+    } else if (q.type === 'multi') {
+      const parts = String(raw).split(',').map((x) => x.trim());
+      if (parts.length !== q.answers.length || parts.some((x) => !/^-?\d+$/.test(x))) { showFb('<div class="soft-msg">Em hãy điền số vào tất cả các ô nhé!</div>'); return; }
+      ok = parts.every((x, i) => Number(x) === Number(q.answers[i]));
+    } else {
+      const v = String(raw).trim();
+      if (!/^-?\d+$/.test(v)) { showFb('<div class="soft-msg">Em hãy nhập một con số nhé!</div>'); return; }
+      ok = Number(v) === Number(q.answer);
+    }
+    if (Q.attempts === 0) recordAnswer(q.kind, ok);
+    Q.attempts++;
+    if (Q.attempts === 1) Q.firstOk = ok;
+    const given = String(raw);
+
+    if (mode === 'test') {
+      Q.rec[Q.i] = { ok, given, q, first: ok };
+      Q.i++; Q.attempts = 0; Q.firstOk = undefined;
+      return drawQuiz();
+    }
+
+    if (ok) {
+      Q.locked = true;
+      burst(16);
+      Q.rec[Q.i] = { ok: true, first: Q.firstOk, given, q };
+      Q.streak++;
+      Q.bestStreak = Math.max(Q.bestStreak, Q.streak);
+      if (mode === 'game') Q.gems++;
+      markOptions(q.answer, '');
+      const extra = mode === 'game' && Q.streak % 5 === 0
+        ? '<div class="soft-msg">🏅 5 câu liên tiếp! Em giỏi quá!</div>' : '';
+      showFb(`<div class="good-msg">🎉 Tuyệt vời! Em làm đúng rồi!</div><div class="burst">✨⭐✨</div>${extra}`);
+      setMood('cheer');
+      beep(880, 0.15);
+      speak('Tuyệt vời! Em làm đúng rồi!');
+      showNext();
+      return;
+    }
+
+    Q.streak = 0;
+    Q.rec[Q.i] = { ok: false, first: Q.firstOk, given, q };
+    beep(220, 0.2);
+    markOptions('', given);
+    if (mode === 'practice' && Q.attempts < 2) {
+      setMood('encourage');
+      showFb(`<div class="soft-msg">😊 Không sao nhé! Mình thử lại nào!</div>
+        <pre class="explain">${esc(q.explain)}</pre>
+        <button class="btn" data-act="retry">Thử lại</button>`);
+      return;
+    }
+    Q.locked = true;
+    if (mode === 'game' && Q.cfg.lives) Q.lives--;
+    setMood('encourage');
+    showFb(`<div class="soft-msg">😊 Không sao nhé! Đáp án đúng là <b>${esc(q.answer)}</b>.</div>
+      <pre class="explain">${esc(q.explain)}</pre>`);
+    markOptions(q.answer, given);
+    showNext();
+  }
+
+  function quizNext() {
+    if (!Q) return;
+    Q.i++; Q.attempts = 0; Q.locked = false; Q.firstOk = undefined;
+    if (Q.cfg.lives && Q.lives <= 0) return finishQuiz($(Q.cfg.root));
+    drawQuiz();
+  }
+
+  function finishQuiz(root) {
+    const cfg = Q.cfg, n = Q.qs.length, recs = Q.rec;
+    const correct = recs.filter((r) => r && r.ok).length;
+    const firstOk = recs.filter((r) => r && r.first).length;
+    const acc = Math.round(((cfg.mode === 'practice' ? firstOk : correct) / n) * 100);
+    const out = cfg.finish({ n, correct, firstOk, acc, gems: Q.gems, bestStreak: Q.bestStreak, mode: cfg.mode }) || {};
+    const wrong = recs.filter((r) => r && !r.ok);
+    const review = cfg.mode === 'test' && wrong.length
+      ? `<h2 style="text-align:left">Các câu cần xem lại</h2>` + wrong.map((r) => `
+          <div class="rev"><b>${esc(r.q.q)}</b><br>Em chọn: ${esc(r.given)} · Đáp án đúng: <b>${esc(r.q.answer)}</b>
+          <pre class="explain">${esc(r.q.explain)}</pre></div>`).join('')
+      : (cfg.mode === 'test' ? '<p class="good-msg">Tuyệt vời! Em làm đúng hết!</p>' : '');
+    setTimeout(() => burst(acc >= 80 ? 70 : 25), 60);
+    const stars = cfg.mode === 'practice' ? `<div><span>Sao đạt được</span><b>${'⭐'.repeat(out.stars || starsOf(acc))}</b></div>` : '';
+    const extras = cfg.mode === 'game'
+      ? `<div><span>Viên ngọc</span><b>💎 ${Q.gems}</b></div><div><span>Chuỗi đúng dài nhất</span><b>${Q.bestStreak}</b></div>` : '';
+    root.innerHTML = `
+      <div class="summary">
+        ${owl('celebrate', 'Chúc mừng em đã hoàn thành!')}
+        <h2>🎉 Hoàn thành rồi!</h2>
+        <div class="stat-grid">
+          <div><span>Tổng số câu</span><b>${n}</b></div>
+          <div><span>Số câu đúng</span><b>${correct}</b></div>
+          <div><span>Tỷ lệ chính xác</span><b>${acc}%</b></div>
+          ${stars}${extras}
+        </div>
+        ${out.extra || ''}
+        ${review}
+        <div class="actions">${out.actions || ''}</div>
+      </div>`;
+    if (cfg.mode === 'practice') speak('Chúc mừng em đã hoàn thành bài học!');
+  }
+
+  function exitQuiz() {
+    if (!Q) return;
+    const c = Q.cfg;
+    Q = null;
+    stopSpeak();
+    if (c.onExit) c.onExit();
+    else location.hash = c.exitHash || '#home';
+  }
+
+  // ---------- Sự kiện ----------
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    const act = el.dataset.act;
+    switch (act) {
+      case 'answer': quizAnswer(el.dataset.val); break;
+      case 'pick': pickOrder(el); break;
+      case 'toggle': toggleSelect(el); break;
+      case 'checkSelect': checkSelect(); break;
+      case 'undoPick': undoOrder(); break;
+      case 'starter': checkStarter(el); break;
+      case 'submitInput': quizAnswer(($('#ans') || {}).value || ''); break;
+      case 'submitMulti': submitMulti(); break;
+      case 'openBox': openBox(); break;
+      case 'catchStart': catchStart(); break;
+      case 'spin': spin(); break;
+      case 'nextQ': quizNext(); break;
+      case 'retry': drawQuiz(); break;
+      case 'exitQuiz': exitQuiz(); break;
+      case 'restart': if (Q) Q.cfg.restart(); break;
+      case 'speak': speak(el.dataset.text); break;
+      case 'stopSpeak': stopSpeak(); break;
+      case 'toggleSound': toggleSound(); break;
+      case 'menu': document.body.classList.toggle('menu-open'); break;
+      case 'startPractice': startPractice(+el.dataset.id); break;
+      case 'startGame': startGame(+el.dataset.id); break;
+      case 'startTest': startTest(el.dataset.kind, el.dataset.arg); break;
+      case 'resetAsk':
+        if (confirm('Bạn có chắc muốn xóa toàn bộ tiến độ học tập không? Việc này không thể hoàn tác.')) {
+          state = blank(); save(); Q = null; render();
+        }
+        break;
+      default: break;
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target && e.target.id === 'ans') quizAnswer(e.target.value);
+  });
+
+  window.addEventListener('hashchange', () => { stopSpeak(); render(); });
+
+  $('#soundBtn').textContent = state.sound ? '🔊' : '🔇';
+  render();
+})();
+
+  </script>
+</body>
+</html>

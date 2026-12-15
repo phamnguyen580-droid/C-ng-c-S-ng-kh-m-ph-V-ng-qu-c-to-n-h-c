@@ -49,4 +49,4 @@ Tiến độ lưu trong localStorage với khóa `vuongquoc_toan_hoc_v1`. Để 
 
 ## Tác giả
 
-Sản phẩm của cô Nguyễn Thị Sương – Trường Tiểu học Dỗ Thúc Tịnh – Xã Hoà Tiến – Thành phố Đà Nẵng.
+Sản phẩm của cô Nguyễn Thị Sương – Trường Tiểu học Đỗ Thúc Tịnh – Xã Hoà Tiến – Thành phố Đà Nẵng.
